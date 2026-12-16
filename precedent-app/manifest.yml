@@ -1,0 +1,46 @@
+modules:
+  jira:globalPage:
+    - key: jira-global-page
+      resource: main-ui-kit/entry
+      resolver:
+        function: resolver
+      render: native
+      title: Global page
+  jira:issuePanel:
+    - key: jira-issue-panel
+      resource: main-ui-kit/entry-2
+      resolver:
+        function: resolver-2
+      render: native
+      title: Issue panel
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  webtrigger:
+    # TEMPORARY - Gate 0 data check only. Delete before sharing with judges.
+    - key: datacheck
+      function: datacheck-fn
+  function:
+    - key: resolver
+      handler: jira-global-page.handler
+    - key: resolver-2
+      handler: jira-issue-panel.handler
+    - key: datacheck-fn
+      handler: datacheck.handler
+resources:
+  - key: main-ui-kit
+    path: src/frontend/main-ui-kit
+    entry:
+      entry: jira-global-page.jsx
+      entry-2: jira-issue-panel.jsx
+permissions:
+  scopes:
+    # Classic scope. We tried the granular set first
+    # (read:issue:jira + read:issue.changelog:jira + read:project:jira +
+    # read:status:jira) but `forge lint` rejects granular scopes for the JQL
+    # search and changelog endpoints and demands this one. Verified, not assumed.
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/f8e3bff4-b8a3-4928-a461-eeee9a2e9309

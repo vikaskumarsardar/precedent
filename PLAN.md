@@ -1,0 +1,237 @@
+# PLAN — Precedent (Codegeist 2026)
+
+**Build order:** the Rovo surface (`rovo:mcp`, then optionally a Rovo agent and
+Teamwork Graph) ships first. It is where this idea is strongest and least
+replaceable by a feature that already exists. Polish is the thing to protect,
+not the thing to chase. See R1 in FACTS.md for the schedule constraint behind
+that ordering.
+
+**Deadline:** 2026-12-22 12:00 PT = **2026-12-23 01:30 IST**. Submit by Dec 22 morning IST.
+
+---
+
+## The product
+
+**Precedent** — not *"what looks like this"* but **"what actually fixed this, and did it stay fixed?"**
+
+**Retrieval over content vs computation over history — we build only the second.**
+
+Rovo ships semantic "find similar work items" and is good at it. Semantic search embeds *meaning*,
+not surface text, so it is not keyword matching — but it is still a function of **what documents
+say**. "This ticket was closed, then reopened 11 days later" is in no document. It exists only as
+a sequence of status transitions in the changelog, and must be computed.
+
+So: Rovo answers *"which issues are about the same thing?"*. We answer *"what happened to those
+issues afterwards?"*.
+
+Consequence for scope: **do not build a similarity ranker.** Take candidates from Rovo where
+possible, crude JQL otherwise. Either way that tier is labelled `inferred`, because semantic
+similarity is an *estimate* of relatedness — a human's `is caused by` link, or a demonstrable
+reopen, is not. Rovo's retrieval is therefore the best possible version of our inferred tier,
+not a competitor to our measured one.
+
+Two evidence tiers, always labelled, never blended:
+
+- **measured** — observed in history. The issue was resolved and later **reopened** (with the
+  interval), or a human explicitly linked it as `is caused by`.
+- **inferred** — shared component, label, or text overlap. Stated as a guess.
+
+And it returns **"no precedent found"** rather than padding. That honesty is the differentiator,
+and it is the same discipline as separating measured fact from heuristic.
+
+Positioning for the write-up: **extends Rovo, never fixes Rovo.** The app is
+additive to the platform, not a critique of it.
+
+---
+
+## Rules of engagement (these exist to stop unverified claims)
+
+1. **No code against an unverified API.** If FACTS.md says ❓, the first task is a real call that
+   promotes it to ✅ or ❌. Never write a handler around a response shape nobody has seen.
+2. **Every gate is a command, not an opinion.** A sprint is done when its gate command runs and
+   its output is pasted into this file. "It should work" closes nothing.
+3. **Record the real output.** Paste actual values — issue keys, counts, timings — not summaries
+   of them. Numbers in the README must be traceable to a gate.
+4. **Build loop per sprint:** change -> review the diff -> run the gate -> commit -> next.
+   One commit per sprint. No AI attribution trailers in commit messages.
+5. **Cut from the bottom.** Behind schedule means drop Phase 4, then Phase 3's agent half.
+   Never cut Phase 2's video.
+6. **When a fact dies, stop.** Mark it ❌ and re-check every downstream sprint before coding on.
+
+---
+
+## PHASE 0 — Feasibility  (TODAY, Thu Dec 17, ~2 hrs)  **GO / NO-GO**
+
+The only phase that may kill the project. Nothing after this is worth starting if Gate 0 fails.
+
+### S0.0 — Register (2 min, do it first)
+Join the hackathon on Devpost (H15). Also claims the participation swag, which is first-come.
+
+**Gate:** the Codegeist page shows "My projects" for your account.
+
+### S0.1 — Toolchain
+- Free disk space (R4): reclaim what is cheap. **Abort threshold < 5 GB**, comfortable >= 12 GB.
+  Do not spend more than 15 min here.
+- `npm install -g @forge/cli`; `forge --version`.
+- If it rejects Node 24 (E6), `nvm install 22 && nvm use 22`, reinstall.
+
+**Gate:** `forge --version` prints a version.
+
+### S0.2 — Account and site
+- Create an API token at id.atlassian.com, `forge login`.
+- `forge site provision` — runs in background, can take ~10 min.
+- Open the site; confirm Jira loads, Confluence loads at `/wiki`, Rovo Chat is present.
+
+**Gate:** the site URL opens and an issue can be created by hand.
+
+### S0.3 — Hello world round trip
+- `forge create` (Jira issue-panel template) -> `forge deploy` -> `forge install --demo-site`.
+- Change one visible string, redeploy, see it change.
+
+**Gate:** your own text is visible inside a Jira issue on the dev site.
+
+### S0.4 — **THE DATA CHECK** (promotes P1, P2)
+Against the dev site's seeded data, answer with real numbers:
+- How many issues went to a Done-category status and then back to an open one?
+- How many issues carry explicit links (`is caused by`, `blocks`, `duplicates`)?
+- Does `/rest/api/3/issue/{key}/changelog` return status transitions? (promotes P3)
+
+**Gate 0 — GO/NO-GO:**
+- `>= 10` reopened issues **and** changelog readable -> **GO**, plan unchanged.
+- `< 10` reopened but links present -> **GO**, measured tier leans on links; seed ~15 reopens
+  by hand as part of demo setup and *say so in the README*.
+- Neither, or no changelog access -> **NO-GO as pitched.** Stop, reassess, do not burn Dec 18.
+
+> An earlier project failed this exact check: it shipped with an empty causal
+> layer in the only data store that could be queried. Not repeating it.
+
+---
+
+## PHASE 1 — Evidence engine  (Fri Dec 18)
+
+Headless. No UI. A script that answers the question correctly for real issues.
+
+### S1.1 — Candidate retrieval (deliberately cheap; promotes P9)
+Given an issue key, get a list of candidate prior issues. **Do not build a ranker.** Try Rovo's
+retrieval first; fall back to JQL on project + resolved + shared component/label. Timebox: 2 hrs.
+If it is taking longer, the fallback is good enough — the value is in S1.2.
+
+**Gate:** for 3 hand-picked issue keys, prints >= 3 candidates each.
+
+### S1.2 — Changelog -> reopen detection (the core)
+For each candidate, walk `/rest/api/3/issue/{key}/changelog`, find status transitions into and
+out of Done-category statuses, and compute: was it reopened, how many times, how many days after
+resolution.
+
+**Gate:** for 3 issues known to be reopened, prints the correct reopen count and interval,
+verified by eye against the Jira UI history tab. Promotes **P3 and P4** — record the exact
+scopes the manifest needed.
+
+### S1.3 — Evidence tiering and ranking
+Combine: explicit link or reopen history -> `measured`; similarity only -> `inferred`.
+Rank measured above inferred always. Return `no precedent found` when nothing qualifies.
+
+**Gate 1:** one command takes an issue key and prints a ranked, tiered precedent list for 3 real
+issues, plus one issue that correctly returns "none".
+
+### Cut line
+If S1.2 is not working by Friday night, drop reopen detection, make explicit issue links the only
+measured signal, and move on. Do not spend Saturday here.
+
+---
+
+## PHASE 2 — Make it visible + INSURANCE VIDEO  (Sat Dec 19)
+
+### S2.1 — Jira issue panel
+Forge issue panel calling the Phase 1 engine. Minimum viable: ranked list, tier badge per row,
+reopen interval shown, empty state that says "no precedent found".
+
+### S2.2 — Evidence drill-down
+Click a row -> why it is here: the link type, or the reopen dates. Every claim traceable.
+
+**Gate 2:** the panel renders inside a real Jira issue on the dev site and shows a measured
+precedent with its evidence.
+
+### S2.3 — **INSURANCE VIDEO — NON-NEGOTIABLE**
+Record 90 seconds of whatever works tonight. Rough is fine. Upload **unlisted** to YouTube —
+it is a backup, not the entry. If it ever becomes the submitted video it must be flipped to
+**public** first (H4).
+From this moment you always have something submittable.
+
+> An earlier project died here. The code was finished and pushed; the video was
+> never recorded.
+
+---
+
+## PHASE 3 — Rovo MCP  (Sun Dec 20)   [bonus: $1,500]
+
+### S3.1 — Verify the module (promotes P5)
+Read the current Forge manifest docs for `rovo:mcp`. If the module does not exist as documented,
+fall back to `rovo:skill` / `rovo:action`, which carry the same bonus.
+
+### S3.2 — Expose 2-3 tools
+`find_precedent(issue_key)`, `did_fix_hold(issue_key)`, and optionally `reopen_history(component)`.
+Same engine, no new logic.
+
+### S3.3 — The money shot
+Ask Rovo Chat the same question twice: without the app, and with it enabled. Capture both.
+That side-by-side is the strongest 15 seconds of the final video.
+
+**Gate 3:** Rovo Chat answers a question using your tool, with evidence tiers in the answer.
+
+---
+
+## PHASE 4 — Stack the bonuses  (Mon Dec 21, morning)   [optional]
+
+Pick whichever of these verifies fastest; skip both if behind.
+
+- **S4.1 Teamwork Graph** (promotes P6) — write precedent links into TWG, or read from it.
+- **S4.2 Rovo agent** — a `rovo:agent` wrapping the skills from Phase 3.
+- **S4.3 Marketplace** (promotes P13) — submit for listing as a **free** app. If any fee appears, abandon this one.
+
+---
+
+## PHASE 5 — Submission  (Mon Dec 21 evening -> Tue Dec 22 morning)
+
+- **S5.0 — installation link (promotes P8). Do this FIRST, not last.** H4 makes it mandatory and
+  it is the single likeliest thing to fail late. Test it from a logged-out browser.
+- Public GitHub repo, Apache-2.0, README with the "How it uses Forge" section and judge setup steps.
+- Installation link for judges (`forge install` sharing link) — **required by H4**, test it works.
+- **Real video, under 5 min, public on YouTube.** Structure: problem (20s) -> panel demo (60s) ->
+  Rovo side-by-side (30s) -> how the evidence tiers work (40s) -> setup (20s).
+- Devpost story from SUBMISSION.md, generated — never hand-copied, so the two cannot drift.
+- Declare category + every bonus category claimed, with the materials each one needs.
+- **Submit Dec 22 morning IST.** Do not use the final hours.
+
+---
+
+## Progress log
+
+### S0.1 Toolchain — PASSED, Thu Dec 17
+
+```
+disk      99% / 7.9 GB free  ->  91% / 43 GB free   (35.5 GB reclaimed)
+node      v24.15.0 -> v24.24.0 (nvm default changed)
+forge     16.2.0
+whoami    Error: [NOT_LOGGED_IN]   <- healthy
+```
+
+Caught by the gate: npm installed **@forge/cli 14.2.0**, not 16.2.0, because Node
+24.15.0 missed the `^24.22.1` engine floor by 7 patch versions and npm fell back
+silently. See E6 (now marked FALSE). Also had to allow postinstall scripts (E7) or
+`keytar` would not build and `forge login` would fail.
+
+### S0.0 Register — PASSED, Thu Dec 17. Solo entrant.
+
+### S0.2 Login + site — PASSED, Thu Dec 17 01:04
+
+```
+whoami    Logged in as Swapan Kumar Sardar
+site      one-atlas-lgrz | https://one-atlas-lgrz.atlassian.net | active | expires 2027-03-16
+```
+
+`forge site provision` first returned "temporarily unavailable" — transient. A retry
+found a site already existed and active. Forge skills + MCP installed for 6 agents (E11).
+
+### Next: S0.3 (hello world) then S0.4 (THE DATA CHECK — Gate 0 go/no-go)
+

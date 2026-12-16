@@ -1,0 +1,79 @@
+# FACTS — Codegeist 2026 / Precedent
+
+Rules for this file:
+
+- **✅ VERIFIED** — I ran a command or read a primary page *in this session* and saw the result.
+  Only ✅ facts may be built on.
+- **❓ UNVERIFIED** — plausible, not checked. Must be promoted to ✅ or ❌ before any code depends on it.
+- **❌ FALSE** — checked and wrong. Keep it here so nobody re-assumes it.
+
+If a ✅ fact later turns out wrong, change it to ❌, write what actually happened, and
+re-check everything downstream of it before continuing.
+
+---
+
+## Hackathon rules (source: codegeist2026.devpost.com, fetched 2026-12-16)
+
+| # | Fact | State |
+|---|---|---|
+| H1 | Deadline **2026-12-22 12:00 PT** = 2026-12-23 01:30 IST | ✅ |
+| H2 | Submission period opened 2026-10-27 — competitors have had 8 weeks | ✅ |
+| H3 | Must run on **Atlassian Forge**, integrate >=1 Atlassian product | ✅ |
+| H4 | Needs: installation link for judges, public YouTube video **under 5 min**, category declared, Devpost form complete | ✅ |
+| H5 | Judging: Tech Implementation 20 / Design 20 / Potential Impact 20 / Innovation 20 / Presentation 20 | ✅ |
+| H6 | Main prizes: **9 slots** — 1st/2nd/3rd, "3 winners" at each level. Bonus: 24 slots @ $1,500 | ✅ |
+| H6a | That the 3 winners per level map 1:1 onto the 3 categories. The prize block never says this — it is inference, not a stated rule | ❓ |
+| H7 | Bonus modules: `rovo:mcp`, `rovo:agent` / `rovo:agentConnector` / `rovo:skill`, Teamwork Graph API, Marketplace listing | ✅ |
+| H8 | Existing projects allowed only if rebuilt on Forge during the period, with a Forge manifest + >=1 module | ✅ |
+| H9 | **Forge LLM APIs are billed.** Optional; no credits provided. Rovo is the free path | ✅ |
+| H10 | `forge site provision` gives a free dev site (Jira, Confluence, JSM, Rovo, Studio + seeded data), 90 days | ✅ |
+| H11 | Bitbucket is **not** listed among the provisioned products | ✅ |
+| H12 | Marketplace bonus accepts a link to the review ticket, not a completed listing | ✅ |
+| H13 | Whether Marketplace partner signup costs money | ❓ |
+| H14 | Eligibility: above age of majority; excluded = Belarus, Brazil, Crimea, Cuba, Iran, North Korea, Myanmar, Quebec, Russia, Sudan, Syria. **India is not excluded** | ✅ |
+| H15 | **Registered** on Devpost 2026-12-17 (solo entrant) | ✅ |
+
+## Local environment (checked 2026-12-17, updated after S0.1)
+
+| # | Fact | State |
+|---|---|---|
+| E1 | Node **v24.24.0** (Latest LTS Krypton), nvm default switched from 24.15.0. Revert: `nvm alias default 24.15.0` | ✅ |
+| E2 | Forge CLI **16.2.0** installed under Node 24.24.0 | ✅ |
+| E3 | npm prefix is `/home/user/.nvm/versions/node/v24.15.0` — global install needs no sudo | ✅ |
+| E4 | Disk **91%, 43 GB free** after clearing 35.5 GB of caches. Docker VM (78 GB) and Chrome untouched by request | ✅ |
+| E5 | git 2.34.1, gh 2.86.0 present | ✅ |
+| E6 | ~~Node 24.15.0 is fine for Forge CLI~~ — **FALSE.** CLI 16.2.0 requires `^22.23.4 \|\| ^24.22.1 \|\| >=26.12.1`. 24.15.0 missed the floor and npm **silently installed 14.2.0**, two majors stale. Fixed by Node 24.24.0 | ❌ |
+| E7 | npm 11 blocks postinstall scripts. Forge needs them allowed for `@forge/cli,esbuild,cloudflared,keytar` — **keytar stores the login credential**, so without it `forge login` would fail | ✅ |
+| E8 | `usage-analytics` set to **false**, which also unblocks non-TTY use. Flip with `forge settings set usage-analytics true` | ✅ |
+| E9 | `forge whoami` returns a clean `NOT_LOGGED_IN` — CLI healthy, no TTY prompt blocking | ✅ |
+| E10 | **Logged in** as Swapan Kumar Sardar. Credential is in the system keyring, so my shell can drive Forge too | ✅ |
+| E11 | Forge skills + MCP server installed for Claude Code, Cursor, Codex, Gemini CLI, Copilot CLI, VS Code. **Claude Code restart needed** to see the tools. Disable: `forge settings set skills-auto-install false` | ✅ |
+| E12 | Dev site **`one-atlas-lgrz`** — https://one-atlas-lgrz.atlassian.net — active, expires **2027-03-16** | ✅ |
+| E13 | `forge site provision` returned "temporarily unavailable" once, then succeeded on retry. Transient; retry rather than panic | ✅ |
+| E14 | MCP server `forge` → `https://mcp.atlassian.com/v1/forge/mcp` is in `~/.claude.json` at user scope. **Not yet live in this session — needs a Claude Code restart** | ✅ |
+| E15 | 7 first-party skills: forge-app-builder, -app-review, -connector, -cost-optimizer, -debugger, -onboarding, -security-review | ✅ |
+| E16 | **The Forge installer wrote to the wrong config home.** This machine runs the `claude-code-multi-account` extension, so the live config is `~/.claude-accounts/swapan/`, not `~/.claude/`. Restarting could never have fixed it. Copied both `mcpServers` and the 7 skills across by hand; backup in that account's `backups/` | ✅ |
+| E17 | **Every `forge login` re-runs the installer and will write to `~/.claude/` again.** Either re-sync after each login, or `forge settings set skills-auto-install false` and manage manually | ✅ |
+
+## Platform assumptions — NONE OF THESE ARE CHECKED YET
+
+| # | Assumption | State | Why it matters |
+|---|---|---|---|
+| P1 | Seeded demo data contains issues that were **resolved then reopened** | ❓ | **LOAD-BEARING.** No reopen history = no "measured" tier = no product |
+| P2 | Seeded data contains explicit issue links (`is caused by` / `blocks`) | ❓ | Second evidence source if P1 is thin |
+| P3 | Jira changelog is reachable from Forge at `/rest/api/3/issue/{key}/changelog` | ❓ | The whole engine reads this |
+| P4 | A Forge app can request the scopes needed to read changelogs | ❓ | Blocks P3 |
+| P5 | `rovo:mcp` is a currently shipping manifest module | ❓ | $1,500 bonus depends on it |
+| P6 | A Forge app can **write** into Teamwork Graph | ❓ | $1,500 bonus depends on it. `forge-connector` skill documents TWG ingestion — but framed for **external** sources, and our data is Atlassian-native. Likely shape: ingest our *computed precedent edges*, not raw issues |
+| P7 | Nothing equivalent already exists on the Atlassian Marketplace | ❓ | Innovation score |
+| P8 | A Forge app can be shared for install by judges **without** a Marketplace listing | ❓ | **H4 requires this link. No link = invalid entry** |
+| P9 | A Forge app can invoke Rovo's own semantic retrieval to get candidate issues | ❓ | If yes, we never build a similarity ranker. If no, fall back to crude JQL — acceptable, since that tier is labelled `inferred` either way |
+
+## Known risks
+
+| # | Risk | Mitigation |
+|---|---|---|
+| R1 | Competitors have had 8 weeks; a late entry cannot out-polish that on Design (20%) | Ship the Rovo surface first, where the idea is strongest; protect polish rather than chase breadth |
+| R2 | Forge dev loop eats 2 of 5 days | Phase 0 is a hard go/no-go tonight |
+| R3 | Video never gets recorded (an earlier submission failed exactly here) | **Insurance video at Gate 2, Dec 19**, non-negotiable |
+| R4 | Disk fills mid-build | Free space before Phase 1 |

@@ -1,0 +1,8 @@
+# secrets — never commit
+.env
+.env.*
+*.token
+
+# local noise
+provision.log
+node_modules/

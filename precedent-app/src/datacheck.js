@@ -63,8 +63,77 @@ function summariseSearch(result) {
   };
 }
 
-export async function handler() {
+/**
+ * Ad-hoc mode: ?jql=<query> runs one query and reports its approximate count
+ * plus the first keys it returns. Having this means we can run control queries
+ * (does an impossible JQL return zero?) without a redeploy each time, which is
+ * the only way to tell a real result from a JQL that is being silently ignored.
+ */
+async function adHoc(asApp, jql) {
+  const count = await probe('approximate-count', () =>
+    asApp.requestJira(route`/rest/api/3/search/approximate-count`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ jql }),
+    })
+  );
+  const search = summariseSearch(
+    await probe('search', () =>
+      asApp.requestJira(route`/rest/api/3/search/jql?jql=${jql}&maxResults=10&fields=key`)
+    )
+  );
+  return {
+    jql,
+    approximateCount: count.parsed && count.ok ? count.body.count : count,
+    search,
+  };
+}
+
+export async function handler(req) {
   const asApp = api.asApp();
+
+  // Changelog inspection mode: ?changelog=ISSUE-123
+  // Returns EVERY field that changed, not just status. The first version of
+  // this filtered to field === 'status' and so reported "no changes" for an
+  // issue whose reopen was recorded as a `resolution` field change instead.
+  const changelogKey = req?.queryParameters?.changelog?.[0];
+  if (changelogKey) {
+    const result = await probe('changelog', () =>
+      asApp.requestJira(route`/rest/api/3/issue/${changelogKey}/changelog?maxResults=100`)
+    );
+    let out = result;
+    if (result.parsed && result.ok) {
+      const histories = result.body.values || [];
+      out = {
+        issue: changelogKey,
+        historyEntries: histories.length,
+        changes: histories.flatMap((entry) =>
+          (entry.items || []).map((item) => ({
+            at: entry.created,
+            field: item.field,
+            from: item.fromString,
+            to: item.toString,
+          }))
+        ),
+      };
+    }
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': ['application/json'] },
+      body: JSON.stringify(out, null, 2),
+    };
+  }
+
+  // Ad-hoc single-query mode.
+  const requestedJql = req?.queryParameters?.jql?.[0];
+  if (requestedJql) {
+    const result = await adHoc(asApp, requestedJql);
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': ['application/json'] },
+      body: JSON.stringify(result, null, 2),
+    };
+  }
 
   // JQL that identifies a reopen without ambiguity: the issue has no resolution
   // now, but it did at some point in the past. That can only happen if someone

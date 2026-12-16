@@ -59,15 +59,25 @@ re-check everything downstream of it before continuing.
 
 | # | Assumption | State | Why it matters |
 |---|---|---|---|
-| P1 | Seeded demo data contains issues that were **resolved then reopened** | ❓ | **LOAD-BEARING.** No reopen history = no "measured" tier = no product |
-| P2 | Seeded data contains explicit issue links (`is caused by` / `blocks`) | ❓ | Second evidence source if P1 is thin |
-| P3 | Jira changelog is reachable from Forge at `/rest/api/3/issue/{key}/changelog` | ❓ | The whole engine reads this |
-| P4 | A Forge app can request the scopes needed to read changelogs | ❓ | Blocks P3 |
+| P1 | Reopens exist but are **RARE: 11** (`status CHANGED FROM "Done"`) out of 48,234 issues. Verified genuine — PLAT-29 shows Done→To Do→Done. **All timestamps are 2021-08-18**, so reopen *intervals* are ~0 and the "reopened 11 days later" framing will not work on this data | ✅ |
+| P2 | **Links are plentiful: 892** issues carry links; **164** use `Problem/Incident`. 16 link types incl. Problem/Incident, Post-Incident Reviews, Blocks, Duplicate, Escalate. This becomes the PRIMARY measured source, with reopens the rarer high-value one | ✅ |
+| P3 | Changelog reachable at `/rest/api/3/issue/{key}/changelog`, returns `values[].items[]` with `field`/`fromString`/`toString`. **Reopens appear as BOTH `status` and `resolution` field changes** — filtering to `status` alone misses some | ✅ |
+| P4 | Scope is **`read:jira-work`** (classic). Granular (`read:issue.changelog:jira` etc.) is REJECTED by `forge lint` for the JQL-search and changelog endpoints | ✅ |
 | P5 | `rovo:mcp` is a currently shipping manifest module | ❓ | $1,500 bonus depends on it |
 | P6 | A Forge app can **write** into Teamwork Graph | ❓ | $1,500 bonus depends on it. `forge-connector` skill documents TWG ingestion — but framed for **external** sources, and our data is Atlassian-native. Likely shape: ingest our *computed precedent edges*, not raw issues |
 | P7 | Nothing equivalent already exists on the Atlassian Marketplace | ❓ | Innovation score |
 | P8 | A Forge app can be shared for install by judges **without** a Marketplace listing | ❓ | **H4 requires this link. No link = invalid entry** |
 | P9 | A Forge app can invoke Rovo's own semantic retrieval to get candidate issues | ❓ | If yes, we never build a similarity ranker. If no, fall back to crude JQL — acceptable, since that tier is labelled `inferred` either way |
+
+## Jira API facts (measured via the Gate 0 web trigger, 2026-12-17)
+
+| # | Fact | State |
+|---|---|---|
+| J1 | `GET /rest/api/3/search` is **GONE (HTTP 410)**. Must use `/rest/api/3/search/jql`, which returns `{issues, nextPageToken, isLast}` — **no `total`** | ✅ |
+| J2 | `POST /rest/api/3/search/approximate-count` gives counts. Rejects unbounded JQL ("add a search restriction") | ✅ |
+| J3 | **`resolution WAS NOT EMPTY` is a TRAP.** Returns 5,085, which is ~all currently-open issues, not reopened ones. Sampled issues had zero resolution history. Use `status CHANGED FROM "Done"` instead | ❌ |
+| J4 | Site totals: 48,234 issues, 43,147 resolved, 5,087 open, 25 projects | ✅ |
+| J5 | Control query (`summary ~ zzqqxxnotathing`) returns **0**, proving JQL is genuinely applied | ✅ |
 
 ## Known risks
 

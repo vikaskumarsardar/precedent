@@ -233,5 +233,38 @@ site      one-atlas-lgrz | https://one-atlas-lgrz.atlassian.net | active | expir
 `forge site provision` first returned "temporarily unavailable" — transient. A retry
 found a site already existed and active. Forge skills + MCP installed for 6 agents (E11).
 
-### Next: S0.3 (hello world) then S0.4 (THE DATA CHECK — Gate 0 go/no-go)
+### S0.3 + S0.4 — GATE 0 PASSED (conditionally), Thu Dec 17
+
+App `precedent` created in Developer Space `6fac06b1`, deployed to development,
+installed on `one-atlas-lgrz.atlassian.net`. Data check run via a temporary
+web trigger (app credentials, no raw token anywhere).
+
+```
+total issues                 48,234    (25 projects)
+status CHANGED                43,370   <- history is rich
+status CHANGED FROM "Done"        11   <- REAL reopens, verified on PLAT-29
+issues with links                892
+Problem/Incident links           164
+control (impossible JQL)           0   <- JQL genuinely applied
+```
+
+**VERDICT: GO, with the evidence model inverted from the original plan.**
+
+Reopens are real but rare (11). Explicit links are plentiful (892 / 164). So:
+
+- **PRIMARY measured signal = explicit issue links** (`Problem/Incident`,
+  `is caused by`, `Post-Incident Reviews`) — 892 issues to work with.
+- **SECONDARY measured signal = reopens** — only 11, but the strongest evidence
+  there is. Treat as the rare high-value case, and feature it in the demo.
+- **Reopen INTERVALS are unusable**: all seeded timestamps are 2021-08-18, so
+  "reopened 11 days later" is not a claim this data supports. Either drop the
+  interval, or seed reopens by hand and disclose it in the README.
+
+Two traps the gate caught, both of which would have shipped silently:
+1. `resolution WAS NOT EMPTY` looked like 5,085 reopens. It is not — those
+   issues have no resolution history at all. Real answer: 11.
+2. Our own changelog probe filtered to `field === 'status'` and so reported
+   "no changes" for issues whose reopen is recorded on `resolution`.
+
+### Next: Phase 1 — S1.1 candidate retrieval, S1.2 changelog walk
 

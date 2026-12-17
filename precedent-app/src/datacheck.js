@@ -19,6 +19,7 @@
 
 import api, { route } from '@forge/api';
 import { findPrecedent } from './precedent/engine';
+import { findPrecedentAction, didFixHoldAction } from './rovo-actions';
 
 /**
  * Call a Jira REST endpoint and capture what actually came back, including
@@ -92,6 +93,28 @@ async function adHoc(asApp, jql) {
 
 export async function handler(req) {
   const asApp = api.asApp();
+
+  // Tool mode: ?tool=find_precedent|did_fix_hold&issueKey=KEY
+  // Invokes the Rovo action handlers through exactly the same entry point and
+  // payload shape Rovo uses, so their behaviour can be verified from a
+  // terminal rather than only by clicking through Rovo Chat.
+  const toolName = req?.queryParameters?.tool?.[0];
+  if (toolName) {
+    const issueKey = req?.queryParameters?.issueKey?.[0];
+    const tools = {
+      find_precedent: findPrecedentAction,
+      did_fix_hold: didFixHoldAction,
+    };
+    const fn = tools[toolName];
+    const result = fn
+      ? await fn({ issueKey })
+      : { error: `Unknown tool "${toolName}"`, available: Object.keys(tools) };
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': ['application/json'] },
+      body: JSON.stringify(result, null, 2),
+    };
+  }
 
   // Precedent mode: ?precedent=ISSUE-123 — runs the real Phase 1 engine.
   const precedentKey = req?.queryParameters?.precedent?.[0];

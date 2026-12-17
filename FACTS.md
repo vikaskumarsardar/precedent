@@ -59,7 +59,7 @@ re-check everything downstream of it before continuing.
 
 | # | Assumption | State | Why it matters |
 |---|---|---|---|
-| P1 | Reopens exist but are **RARE: 11** (`status CHANGED FROM "Done"`) out of 48,234 issues. Verified genuine — PLAT-29 shows Done→To Do→Done. **All timestamps are 2021-08-18**, so reopen *intervals* are ~0 and the "reopened 11 days later" framing will not work on this data | ✅ |
+| P1 | Reopens exist but are **RARE: 11** (`status CHANGED FROM "Done"`) out of 48,234 issues. Verified genuine — PLAT-29 shows Done→To Do→Done. Timestamps vary by issue (PLAT-29 is 2021-08-18, MOBL-36 is 2023-03-25) but events **within** an issue are minutes apart because the data was bulk-seeded, so the "reopened N days later" framing still will not work | ✅ |
 | P2 | **Links are plentiful: 892** issues carry links; **164** use `Problem/Incident`. 16 link types incl. Problem/Incident, Post-Incident Reviews, Blocks, Duplicate, Escalate. This becomes the PRIMARY measured source, with reopens the rarer high-value one | ✅ |
 | P3 | Changelog reachable at `/rest/api/3/issue/{key}/changelog`, returns `values[].items[]` with `field`/`fromString`/`toString`. **Reopens appear as BOTH `status` and `resolution` field changes** — filtering to `status` alone misses some | ✅ |
 | P4 | Scope is **`read:jira-work`** (classic). Granular (`read:issue.changelog:jira` etc.) is REJECTED by `forge lint` for the JQL-search and changelog endpoints | ✅ |

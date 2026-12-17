@@ -295,5 +295,43 @@ Two bugs caught and fixed by the gate:
    "is deployed by" links ate a single shared 8-candidate budget and crowded
    out MOBL-36. Fixed with reserved per-source budgets (5 linked + 5 similar).
 
-### Next: Phase 2 — S2.1 Jira issue panel, S2.3 INSURANCE VIDEO (Sat Dec 19)
+### PHASE 2 — panel built, Thu Dec 17
+
+`jira:issuePanel` renders measured and inferred as separate sections, each row
+carrying its evidence and outcome; empty state says "No precedent found".
+Deploys clean. Every UI Kit prop verified against `@atlaskit/forge-react-types`
+(Text.size, EmptyState.header, Link.openNewTab, SectionMessage.appearance,
+Lozenge.appearance, Heading.as, space tokens) rather than assumed.
+
+**Not yet visually confirmed** — that needs a browser. See the open items below.
+
+### PHASE 3 — GATE 3 PASSED, Thu Dec 17   [bonus: $1,500]
+
+`rovo:mcp` module "Precedent" exposing two tools, verified through the same
+payload shape Rovo uses:
+
+```
+did_fix_hold(MOBL-36)    fixHeld=false  timeline: resolved -> reopened -> resolved
+did_fix_hold(SECOPS-151) fixHeld=true   "The fix held."
+find_precedent(MC-8)     2 measured (MOBL-12 blocked-by+reopened, MS-1 causes), 5 inferred
+unknown tool             clean error listing available tools
+```
+
+Manifest constraints the linter taught us, none of them documented where we looked:
+- action `description` max **255** chars
+- `app.rovo` requires `tag` + `keywords` + `description`; **no `name`**
+- `app.rovo.description` max **100** chars
+- `app.rovo.tag` max **8** chars, and cannot be an Atlassian product name
+  ("jira" rejected; using "history")
+
+We deliberately do NOT expose a "find similar issues" tool. Rovo's semantic
+search already does retrieval well. We expose only what retrieval cannot reach.
+
+### OPEN ITEMS NEEDING A BROWSER / THE USER
+- Visually confirm the issue panel renders on a real issue (try **MC-8** or
+  **MOBL-8** — both have measured precedent with a failed fix).
+- Confirm the tools appear in Rovo Studio / Rovo Chat.
+- **Record the insurance video.** Non-negotiable, see R3.
+
+### Next: S5.0 install link (P8, mandatory per H4), then README + submission
 

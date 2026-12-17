@@ -14,6 +14,45 @@ modules:
       render: native
       title: Issue panel
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:mcp:
+    # Exposes our computation as tools Rovo (and MCP-compatible clients) can
+    # invoke. We deliberately do NOT expose a "find similar issues" tool -
+    # Rovo's own semantic search already does retrieval well. We expose only
+    # what retrieval cannot reach: what happened to an issue after it closed.
+    - key: precedent-mcp
+      name: Precedent
+      tools:
+        - find-precedent
+        - did-fix-hold
+  action:
+    - key: find-precedent
+      name: Find precedent
+      function: findPrecedentAction
+      actionVerb: GET
+      description: >-
+        Find prior issues that are precedent for a Jira issue, and what happened to
+        each: times reopened, and whether the fix held. Split into MEASURED (causal
+        link, or a proven reopen) and INFERRED (resemblance only).
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key to find precedent for, for example MOBL-8"
+    - key: did-fix-hold
+      name: Did the fix hold
+      function: didFixHoldAction
+      actionVerb: GET
+      description: >-
+        For one Jira issue, determine from its changelog whether the fix held:
+        whether it was resolved and then reopened, and how many times. Computed
+        from recorded state transitions, never inferred from text.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: "The Jira issue key to check, for example MOBL-36"
   webtrigger:
     # TEMPORARY - Gate 0 data check only. Delete before sharing with judges.
     - key: datacheck
@@ -25,6 +64,10 @@ modules:
       handler: jira-issue-panel.handler
     - key: datacheck-fn
       handler: datacheck.handler
+    - key: findPrecedentAction
+      handler: rovo-actions.findPrecedentAction
+    - key: didFixHoldAction
+      handler: rovo-actions.didFixHoldAction
 resources:
   - key: main-ui-kit
     path: src/frontend/main-ui-kit
@@ -39,6 +82,16 @@ permissions:
     # search and changelog endpoints and demands this one. Verified, not assumed.
     - read:jira-work
 app:
+  # Required for rovo:mcp from 2027-01-05. Added now so the app does not start
+  # failing deployment later.
+  rovo:
+    tag: history
+    keywords:
+      - precedent
+      - incident
+      - reopened
+      - issue history
+    description: "What happened to a Jira issue after it closed: did the fix hold, or was it reopened?"
   runtime:
     name: nodejs26.x
     memoryMB: 256

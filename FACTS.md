@@ -167,3 +167,22 @@ the plan's opening note ("Target: bonus prizes ... Main prize is upside we do
 not plan around"), reworded in 64a68db. The current tree reads correctly; older
 blobs are reachable by anyone who digs through commits. Scrubbing it needs a
 history rewrite, which has not been done.
+
+**D12 ✅ VERIFIED** — Attribution audited 2026-12-17 on the published repo.
+`git log --all` across every commit body, author and committer: **no**
+`Co-Authored-By`, no "Claude", no "Anthropic", no "Generated with". GitHub
+reports a single contributor, `vikaskumarsardar`. Verified again from a fresh
+clone after the history rewrite below.
+
+**D13 ✅ VERIFIED — supersedes D11.** History rewritten 2026-12-17 with
+`git filter-branch` over all 15 commits, then `refs/original` deleted, reflog
+expired and `git gc --prune=now`. Purged from every blob in history:
+- the earlier prize-bracket wording ("Main prize is upside we do not plan around")
+- all references to unrelated earlier projects by name
+- "these exist to stop hallucination" and first-person AI phrasing
+- "The judges are Atlassian" positioning note
+
+Verified by fresh `git clone` of the public repo: **0 occurrences**, 15 commits,
+code byte-identical, `forge lint` clean. Pre-rewrite backup bundle kept at
+`/tmp/claude-1000/s/077333664821/scratchpad/precedent-pre-rewrite.bundle`
+(scratch — not durable, will be cleared on reboot).

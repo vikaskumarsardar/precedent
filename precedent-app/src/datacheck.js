@@ -18,6 +18,7 @@
  */
 
 import api, { route } from '@forge/api';
+import { findPrecedent } from './precedent/engine';
 
 /**
  * Call a Jira REST endpoint and capture what actually came back, including
@@ -91,6 +92,33 @@ async function adHoc(asApp, jql) {
 
 export async function handler(req) {
   const asApp = api.asApp();
+
+  // Precedent mode: ?precedent=ISSUE-123 — runs the real Phase 1 engine.
+  const precedentKey = req?.queryParameters?.precedent?.[0];
+  if (precedentKey) {
+    const result = await findPrecedent(precedentKey);
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': ['application/json'] },
+      body: JSON.stringify(result, null, 2),
+    };
+  }
+
+  // Raw issue mode: ?raw=ISSUE-123 — so response shapes can be verified
+  // against reality instead of assumed.
+  const rawKey = req?.queryParameters?.raw?.[0];
+  if (rawKey) {
+    const result = await probe('raw issue', () =>
+      asApp.requestJira(
+        route`/rest/api/3/issue/${rawKey}?fields=summary,project,components,labels,issuelinks,status,resolution`
+      )
+    );
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': ['application/json'] },
+      body: JSON.stringify(result, null, 2),
+    };
+  }
 
   // Changelog inspection mode: ?changelog=ISSUE-123
   // Returns EVERY field that changed, not just status. The first version of

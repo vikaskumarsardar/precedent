@@ -266,5 +266,34 @@ Two traps the gate caught, both of which would have shipped silently:
 2. Our own changelog probe filtered to `field === 'status'` and so reported
    "no changes" for issues whose reopen is recorded on `resolution`.
 
-### Next: Phase 1 — S1.1 candidate retrieval, S1.2 changelog walk
+### PHASE 1 — GATE 1 PASSED, Thu Dec 17
+
+`src/precedent/engine.js`. Verified against live data on the demo site:
+
+```
+MOBL-8      1 measured   MOBL-36  reopened                         -> fix FAILED
+MC-8        2 measured   MOBL-12  linked: is blocked by + reopened -> fix FAILED
+                         MS-1     linked: causes                   -> never resolved
+SECOPS-157  1 measured   SECOPS-151  linked: is caused by          -> fix held
+ENGS-1      none         "no measured precedent - only resemblance"
+```
+
+Design as built:
+- **measured** = causal link type (Problem/Incident, Causes, Post-Incident
+  Reviews, Escalate, Duplicate), OR a proven reopen in the changelog.
+- **inferred** = weak link ("Relates", "is deployed by") or project/component
+  /label resemblance.
+- **Promotion**: an inferred candidate becomes measured the moment the
+  changelog proves its fix failed. MOBL-36 is exactly this — retrieval found
+  it, computation proved it. That single row is the product thesis.
+- Reopens read from BOTH `status` and `resolution` changelog items, collapsed
+  within 5s so one event is not double counted.
+
+Two bugs caught and fixed by the gate:
+1. Discarding non-causal links entirely lost ENGS-6 -> MOBL-36.
+2. Including them then caused a regression: MOBL-8's four low-value
+   "is deployed by" links ate a single shared 8-candidate budget and crowded
+   out MOBL-36. Fixed with reserved per-source budgets (5 linked + 5 similar).
+
+### Next: Phase 2 — S2.1 Jira issue panel, S2.3 INSURANCE VIDEO (Sat Dec 19)
 

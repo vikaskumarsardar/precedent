@@ -143,3 +143,11 @@ we invented.
 2026-12-17; `forge lint` clean; redeployed to development as 2.9.0. The app no
 longer exposes any unauthenticated endpoint. The harness remains in git history
 (commits up to 3bc328c) if it is ever needed again.
+
+**D9 ✅ VERIFIED** — Removed the scaffolded `jira:globalPage` module, which
+rendered a literal "Hello world!" and would have appeared in the Jira Apps menu
+of every judge's site. Also renamed the panel title "Issue panel" → "Precedent"
+and the function key `resolver-2` → `panel-resolver`. Deployed as 2.10.0;
+`forge install list` reports the site installation **Up-to-date**, so removing a
+module did not require re-consent.
+The app's surface is now exactly: one issue panel, one MCP server, two tools.

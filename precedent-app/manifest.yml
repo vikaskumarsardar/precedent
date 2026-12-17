@@ -1,18 +1,11 @@
 modules:
-  jira:globalPage:
-    - key: jira-global-page
-      resource: main-ui-kit/entry
-      resolver:
-        function: resolver
-      render: native
-      title: Global page
   jira:issuePanel:
     - key: jira-issue-panel
-      resource: main-ui-kit/entry-2
+      resource: main-ui-kit/panel
       resolver:
-        function: resolver-2
+        function: panel-resolver
       render: native
-      title: Issue panel
+      title: Precedent
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   rovo:mcp:
     # Exposes our computation as tools Rovo (and MCP-compatible clients) can
@@ -54,9 +47,7 @@ modules:
           required: true
           description: "The Jira issue key to check, for example MOBL-36"
   function:
-    - key: resolver
-      handler: jira-global-page.handler
-    - key: resolver-2
+    - key: panel-resolver
       handler: jira-issue-panel.handler
     - key: findPrecedentAction
       handler: rovo-actions.findPrecedentAction
@@ -66,8 +57,7 @@ resources:
   - key: main-ui-kit
     path: src/frontend/main-ui-kit
     entry:
-      entry: jira-global-page.jsx
-      entry-2: jira-issue-panel.jsx
+      panel: jira-issue-panel.jsx
 permissions:
   scopes:
     # Classic scope. We tried the granular set first

@@ -59,10 +59,8 @@ padding the list with things that merely look similar.
 | Module | Purpose |
 |---|---|
 | `jira:issuePanel` | The panel on a Jira issue. Measured and inferred render as separate sections so they cannot be read as one list. |
-| `jira:globalPage` | Scaffolded entry point. |
 | `rovo:mcp` | MCP server **"Precedent"**, exposing the two tools below to Rovo and to MCP-compatible clients. |
 | `action` × 2 | `find_precedent` and `did_fix_hold`, the tool implementations. |
-| `webtrigger` | **Development only.** Returns JSON so results can be verified from a terminal. Removed before distribution. |
 
 **Scope: `read:jira-work`** — one classic scope, read-only.
 
@@ -75,6 +73,14 @@ choice.
 **No Forge LLM APIs are called.** Nothing in this app is billed for inference,
 and no API key is needed. The answers come from a graph of state transitions,
 not from a model.
+
+**Runs on Atlassian.** No external egress, no remote backend — all data stays
+inside Atlassian. The Forge CLI confirms this on every deploy:
+
+```
+ℹ The version of your app [2.9.0] that was just deployed to [development]
+  is eligible for the Runs on Atlassian program.
+```
 
 ## Tools exposed to Rovo
 

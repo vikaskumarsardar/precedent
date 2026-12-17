@@ -377,3 +377,40 @@ exclusive** with the mandatory H4 installation link. H4 wins. P7 retired.
 | 4 | Confirm the two tools appear in Rovo | Same |
 | 5 | **Record the ≤5 min YouTube video** | R3. This is what killed an earlier submission |
 | 6 | Devpost form + category | Their account |
+
+---
+
+## FULL AUDIT AGAINST THE PLAN — 2026-12-17
+
+Checked every sprint, not just the ones in the progress log.
+
+| Sprint | State | Note |
+|---|---|---|
+| S0.0–S0.4 | ✅ DONE | Gate 0 passed |
+| S1.1–S1.3 | ✅ DONE | Gate 1 passed |
+| S2.1 Issue panel | ✅ BUILT | **Never seen rendered** — no browser here |
+| S2.2 Evidence drill-down | ✅ DONE | Link type was already shown; transition dates added, deployed 2.11.0 |
+| **Gate 2** (panel renders in a real issue) | ❌ **NOT PASSED** | Needs a browser. Build + static type check only |
+| **S2.3 INSURANCE VIDEO** | ❌ **NOT DONE** | **The known failure mode. Highest-risk open item** |
+| S3.1–S3.2 | ✅ DONE | Gate 3 passed via the harness |
+| S3.3 Rovo side-by-side | ❌ NOT DONE | Needs Rovo Chat in a browser |
+| **Gate 3** (Rovo Chat uses the tool) | ⚠️ PARTIAL | Tools verified through the exact payload shape Rovo sends, but not through Rovo Chat itself |
+| S4.1 Teamwork Graph | ⬜ OPTIONAL, not started | P6 still unverified |
+| S4.2 Rovo agent | ⬜ OPTIONAL, not started | |
+| S4.3 Marketplace | ❌ DROPPED | D5 — mutually exclusive with the mandatory H4 link |
+| S5.0 Installation link | ⛔ BLOCKED | Needs production deploy, then console. Researched: D1–D6 |
+| Apache-2.0 LICENSE | ✅ DONE | Added 2026-12-17 |
+| Public GitHub repo | ❌ NOT DONE | **No git remote configured.** Needs the user's authorization to create/push |
+| README + judge setup | ✅ DONE | Corrected: judges must `forge register` to run from source, since app.id is ours |
+| Devpost story | ✅ DRAFTED | `SUBMISSION.md` |
+| **Real public video ≤5 min** | ❌ NOT DONE | H4 mandatory |
+| Devpost form + category | ❌ NOT DONE | Their account |
+
+### Honest summary
+The **code is complete and the engine is verified against real data.** What is
+missing is almost entirely *evidence that it works in front of a human* —
+rendering, Rovo Chat, video — plus the two distribution steps. Those are exactly
+the parts that cannot be done from a terminal.
+
+Two of the open items are **entry-invalidating** if they stay open: the
+installation link (H4) and the public video (H4).

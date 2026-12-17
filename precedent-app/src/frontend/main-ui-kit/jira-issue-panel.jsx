@@ -40,6 +40,17 @@ const Precedent = ({ precedent }) => {
     outcomeTone = 'default';
   }
 
+  // The audit trail: the recorded transitions this row's claim is read from.
+  const onDay = (ts) => (ts ? String(ts).slice(0, 10) : null);
+  const resolvedOn = onDay(outcome.firstResolvedAt);
+  const reopenedOn = onDay(outcome.lastReopenedAt);
+  let trail = null;
+  if (resolvedOn && reopenedOn) {
+    trail = `first resolved ${resolvedOn} · last reopened ${reopenedOn}`;
+  } else if (resolvedOn) {
+    trail = `first resolved ${resolvedOn}`;
+  }
+
   return (
     <Box padding="space.100">
       <Stack space="space.050">
@@ -54,6 +65,14 @@ const Precedent = ({ precedent }) => {
         <Text size="small">
           evidence: {evidence} · resolved {outcome.timesResolved ?? 0}x
         </Text>
+        {/*
+          The dates behind the claim, so "reopened" is checkable against the
+          issue's own history rather than taken on trust. Dates only - we do NOT
+          compute an interval between them, because on verified data the
+          transitions within an issue can land minutes apart and an interval
+          would read as a real elapsed time when it is not.
+        */}
+        {trail ? <Text size="small">{trail}</Text> : null}
       </Stack>
     </Box>
   );

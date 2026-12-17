@@ -160,3 +160,7 @@ Stated plainly, because the whole point of this app is not overclaiming.
 
 Atlassian Forge · Jira Cloud REST API v3 · UI Kit (`@forge/react`) · `rovo:mcp` ·
 Node.js
+
+## License
+
+[Apache License 2.0](LICENSE). Built for Codegeist 2026.

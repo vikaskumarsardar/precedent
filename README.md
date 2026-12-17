@@ -106,7 +106,8 @@ clone under your own account first:
 ```bash
 npm install -g @forge/cli     # requires Node ^22.23.4 || ^24.22.1 || >=26.12.1
 forge login
-git clone <this repo> && cd <repo>/precedent-app
+git clone https://github.com/vikaskumarsardar/precedent.git
+cd precedent/precedent-app
 npm install
 forge register                # re-registers this code under YOUR account,
                               # rewriting app.id in manifest.yml

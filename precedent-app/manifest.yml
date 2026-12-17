@@ -53,17 +53,11 @@ modules:
           type: string
           required: true
           description: "The Jira issue key to check, for example MOBL-36"
-  webtrigger:
-    # TEMPORARY - Gate 0 data check only. Delete before sharing with judges.
-    - key: datacheck
-      function: datacheck-fn
   function:
     - key: resolver
       handler: jira-global-page.handler
     - key: resolver-2
       handler: jira-issue-panel.handler
-    - key: datacheck-fn
-      handler: datacheck.handler
     - key: findPrecedentAction
       handler: rovo-actions.findPrecedentAction
     - key: didFixHoldAction

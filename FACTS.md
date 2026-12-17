@@ -87,3 +87,59 @@ re-check everything downstream of it before continuing.
 | R2 | Forge dev loop eats 2 of 5 days | Phase 0 is a hard go/no-go tonight |
 | R3 | Video never gets recorded (an earlier submission failed exactly here) | **Insurance video at Gate 2, Dec 19**, non-negotiable |
 | R4 | Disk fills mid-build | Free space before Phase 1 |
+
+---
+
+## Distribution facts (D1–D6) — added 2026-12-17, read from developer.atlassian.com
+
+**D1 ✅ VERIFIED** — A non-Marketplace Forge app IS shareable. The developer
+console generates an installation link: "This generates a link that you can
+share with users to install your app on their Atlassian site (they must be the
+admin of that site to do that)."
+Source: https://developer.atlassian.com/platform/forge/distribute-your-apps/
+→ **This resolves P8.** H4's mandatory installation link is obtainable without
+a Marketplace listing.
+
+**D2 ✅ VERIFIED** — Enabling sharing requires a **production deploy** first.
+Documented step 1: "Using the Forge CLI, deploy your app to the production
+environment." Then console → **Distribution** → "Distribution controls" →
+**Edit** → select **Sharing** → fill app details → Save → choose which
+Atlassian products → copy the installation link.
+
+**D3 ✅ VERIFIED** — There is **no CLI command** that enables sharing or prints
+the link. Console-only. (Confirms the earlier `forge --help` finding.)
+The only relevant CLI commands are `forge deploy -e production` and
+`forge install -e production`.
+
+**D4 ✅ VERIFIED** — The installing user must be a **site admin**:
+"Installing users must be an admin of the site they're installing the app on."
+Judges therefore need admin on whatever site they install to. Nothing further
+is required of them.
+
+**D5 ✅ VERIFIED — STRATEGIC CONFLICT, affects H12.**
+"Apps that already have a license in the app manifest or have been submitted
+for listing on Marketplace can't be shared via installation link."
+→ The **Marketplace bonus prize (H12) is mutually exclusive with the H4
+installation link**, at least in the same app. H4 is mandatory; the Marketplace
+bonus is optional. **Decision: do not submit for Marketplace listing.**
+Our manifest has no `license` field — verified by grep, so sharing is not
+blocked on that count.
+→ **This retires P7 as a target** rather than leaving it unchecked.
+
+**D6 ✅ VERIFIED** — "Not sharing" status means "App contributors only, using
+the Forge CLI." So the current development install is invisible to judges; the
+production deploy + Sharing switch is not optional.
+Not stated in the docs: whether a development/staging app can be shared at all,
+and the installation link's URL format. Treat both as unknown.
+
+**D7 ✅ VERIFIED** — On deploy, the CLI reports: "The version of your app
+[2.9.0] that was just deployed to [development] is eligible for the **Runs on
+Atlassian** program." This is a real, CLI-asserted credential (the app keeps all
+data inside Atlassian, makes no external egress). Worth stating in the Devpost
+submission and the README — it is evidence for Tech Implementation, not a claim
+we invented.
+
+**D8 ✅ VERIFIED** — `webtrigger` module and `src/datacheck.js` **deleted**
+2026-12-17; `forge lint` clean; redeployed to development as 2.9.0. The app no
+longer exposes any unauthenticated endpoint. The harness remains in git history
+(commits up to 3bc328c) if it is ever needed again.

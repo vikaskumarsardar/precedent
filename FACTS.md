@@ -151,3 +151,19 @@ and the function key `resolver-2` → `panel-resolver`. Deployed as 2.10.0;
 `forge install list` reports the site installation **Up-to-date**, so removing a
 module did not require re-consent.
 The app's surface is now exactly: one issue panel, one MCP server, two tools.
+
+**D10 ✅ VERIFIED** — Public repo created and pushed 2026-12-17:
+`https://github.com/vikaskumarsardar/precedent`
+Account `vikaskumarsardar` (the active `gh` account; the second logged-in
+account was not used). Verified via `gh repo view`: visibility **PUBLIC**,
+default branch **main** (only branch), license detected as **Apache License
+2.0**. Full 11-commit history pushed.
+Pre-push checks: `git grep` over all tracked content for token patterns →
+nothing; `git log --all -p` over full history → nothing; `.env` untracked and
+ignored. Confirms the secret from the very first session never left the machine.
+
+**D11 ❓ UNVERIFIED** — The repo history still contains the *earlier* wording of
+the plan's opening note ("Target: bonus prizes ... Main prize is upside we do
+not plan around"), reworded in 64a68db. The current tree reads correctly; older
+blobs are reachable by anyone who digs through commits. Scrubbing it needs a
+history rewrite, which has not been done.

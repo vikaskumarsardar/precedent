@@ -335,3 +335,45 @@ search already does retrieval well. We expose only what retrieval cannot reach.
 
 ### Next: S5.0 install link (P8, mandatory per H4), then README + submission
 
+
+---
+
+## PHASE 5 PROGRESS — 2026-12-17
+
+### S5.0 Judge installation link — **UNBLOCKED, researched, now needs the user**
+P8 is **resolved**: a non-Marketplace Forge app can be shared. See FACTS.md
+D1–D6. The route is fixed and console-only:
+
+1. `forge deploy -e production`  ← **needs the user's authorization**
+2. Developer console → the app → **Distribution** → Distribution controls →
+   **Edit** → **Sharing** → fill app details → **Save changes**
+3. Choose which Atlassian products users may install onto (Jira)
+4. Copy the installation link → that is the H4 deliverable
+
+There is **no CLI command** for steps 2–4 (D3). A judge installing it must be a
+site admin (D4).
+
+### S5.1 Marketplace bonus — **DROPPED, with a reason**
+D5: "Apps that ... have been submitted for listing on Marketplace can't be
+shared via installation link." The Marketplace bonus (H12) is **mutually
+exclusive** with the mandatory H4 installation link. H4 wins. P7 retired.
+
+### S5.2 Surface cleanup — **DONE**
+- `webtrigger` + `src/datacheck.js` deleted (D8) — no unauthenticated endpoint
+  ships to judges.
+- Scaffolded `jira:globalPage` ("Hello world!") deleted (D9) — it would have
+  appeared in every judge's Jira Apps menu.
+- Panel titled **Precedent**; function key `panel-resolver`.
+- Deployed 2.10.0, installation Up-to-date, `forge lint` clean.
+- **Runs on Atlassian eligible** (D7) — now claimed in the README with the
+  CLI's own wording as evidence.
+
+### STILL BLOCKED ON THE USER
+| # | Item | Why it needs them |
+|---|---|---|
+| 1 | `forge deploy -e production` | Release action — explicit authorization required, and it is the gate for everything below |
+| 2 | Console → Distribution → Sharing → copy link | Browser only, no CLI (D3). **H4 fails without this — no link = invalid entry** |
+| 3 | Confirm the panel renders (MC-8 / MOBL-8) | No browser available here; verified statically only |
+| 4 | Confirm the two tools appear in Rovo | Same |
+| 5 | **Record the ≤5 min YouTube video** | R3. This is what killed an earlier submission |
+| 6 | Devpost form + category | Their account |

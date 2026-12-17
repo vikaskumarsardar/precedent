@@ -63,7 +63,7 @@ re-check everything downstream of it before continuing.
 | P2 | **Links are plentiful: 892** issues carry links; **164** use `Problem/Incident`. 16 link types incl. Problem/Incident, Post-Incident Reviews, Blocks, Duplicate, Escalate. This becomes the PRIMARY measured source, with reopens the rarer high-value one | ✅ |
 | P3 | Changelog reachable at `/rest/api/3/issue/{key}/changelog`, returns `values[].items[]` with `field`/`fromString`/`toString`. **Reopens appear as BOTH `status` and `resolution` field changes** — filtering to `status` alone misses some | ✅ |
 | P4 | Scope is **`read:jira-work`** (classic). Granular (`read:issue.changelog:jira` etc.) is REJECTED by `forge lint` for the JQL-search and changelog endpoints | ✅ |
-| P5 | `rovo:mcp` is a currently shipping manifest module | ❓ | $1,500 bonus depends on it |
+| P5 | `rovo:mcp` is real and documented. Shape: `rovo:mcp[{key,name(<=30 chars),tools:[actionKey]}]` + an `action[]` entry per tool with `function`, `actionVerb`, `description`, `inputs`. **At most one `rovo:mcp` module per app.** From **2027-01-05** apps using it must also declare `app.rovo` metadata (after our deadline, but cheap to add) | ✅ |
 | P6 | A Forge app can **write** into Teamwork Graph | ❓ | $1,500 bonus depends on it. `forge-connector` skill documents TWG ingestion — but framed for **external** sources, and our data is Atlassian-native. Likely shape: ingest our *computed precedent edges*, not raw issues |
 | P7 | Nothing equivalent already exists on the Atlassian Marketplace | ❓ | Innovation score |
 | P8 | A Forge app can be shared for install by judges **without** a Marketplace listing | ❓ | **H4 requires this link. No link = invalid entry** |

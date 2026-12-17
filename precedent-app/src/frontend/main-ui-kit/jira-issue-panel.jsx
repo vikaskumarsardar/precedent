@@ -1,17 +1,137 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Text } from '@forge/react';
+import ForgeReconciler, {
+  Box,
+  EmptyState,
+  Heading,
+  Inline,
+  Link,
+  Lozenge,
+  SectionMessage,
+  Spinner,
+  Stack,
+  Text,
+} from '@forge/react';
 import { invoke } from '@forge/bridge';
+
+/**
+ * One precedent row.
+ *
+ * The design rule the whole product rests on: never show a claim without
+ * showing how we know it. Every row carries its tier and its evidence, and the
+ * outcome is stated plainly - including "never resolved", which is a real and
+ * useful answer.
+ */
+const Precedent = ({ precedent }) => {
+  const { key, summary, tier, evidence, outcome } = precedent;
+
+  // fixHeld is deliberately three-valued. null means it was never resolved, so
+  // there is nothing to say about whether a fix lasted - and we say that,
+  // rather than defaulting to something reassuring.
+  let outcomeText;
+  let outcomeTone;
+  if (outcome.fixHeld === false) {
+    outcomeText = `fix did not hold - reopened ${outcome.timesReopened}x`;
+    outcomeTone = 'removed';
+  } else if (outcome.fixHeld === true) {
+    outcomeText = 'fix held - never reopened';
+    outcomeTone = 'success';
+  } else {
+    outcomeText = 'never resolved';
+    outcomeTone = 'default';
+  }
+
+  return (
+    <Box padding="space.100">
+      <Stack space="space.050">
+        <Inline space="space.100" alignBlock="center">
+          <Lozenge appearance={tier === 'measured' ? 'success' : 'default'}>{tier}</Lozenge>
+          <Link href={`/browse/${key}`} openNewTab={false}>
+            {key}
+          </Link>
+          <Lozenge appearance={outcomeTone}>{outcomeText}</Lozenge>
+        </Inline>
+        {summary ? <Text>{summary}</Text> : null}
+        <Text size="small">
+          evidence: {evidence} · resolved {outcome.timesResolved ?? 0}x
+        </Text>
+      </Stack>
+    </Box>
+  );
+};
 
 const App = () => {
   const [data, setData] = useState(null);
+  const [failed, setFailed] = useState(null);
+
   useEffect(() => {
-    invoke('getText', { example: 'my-invoke-variable' }).then(setData);
+    invoke('getPrecedent')
+      .then(setData)
+      .catch((error) => setFailed(String(error)));
   }, []);
+
+  if (failed) {
+    return (
+      <SectionMessage appearance="error" title="Could not load precedent">
+        <Text>{failed}</Text>
+      </SectionMessage>
+    );
+  }
+
+  if (!data) return <Spinner label="Looking for precedent" />;
+
+  if (data.error) {
+    return (
+      <SectionMessage appearance="warning" title="No issue context">
+        <Text>{data.error}</Text>
+      </SectionMessage>
+    );
+  }
+
+  const measured = data.precedents.filter((p) => p.tier === 'measured');
+  const inferred = data.precedents.filter((p) => p.tier === 'inferred');
+
+  // Saying "nothing" is a feature, not a failure state. An empty answer is
+  // more useful than a padded list of things that merely look similar.
+  if (data.precedents.length === 0) {
+    return (
+      <EmptyState
+        header="No precedent found"
+        description="Nothing in this project's history links to or resembles this issue."
+      />
+    );
+  }
+
   return (
-    <>
-      <Text>Hello world!</Text>
-      <Text>{data ? data : 'Loading...'}</Text>
-    </>
+    <Stack space="space.100">
+      <SectionMessage
+        appearance={measured.length > 0 ? 'information' : 'warning'}
+        title={data.verdict}
+      >
+        <Text>
+          {measured.length > 0
+            ? 'Measured precedent comes from a human-made causal link, or from a reopen proven in the issue history.'
+            : 'Nothing here is proven related. These issues only resemble this one.'}
+        </Text>
+      </SectionMessage>
+
+      {measured.length > 0 ? (
+        <Stack space="space.050">
+          <Heading as="h4">Measured</Heading>
+          {measured.map((p) => (
+            <Precedent key={p.key} precedent={p} />
+          ))}
+        </Stack>
+      ) : null}
+
+      {inferred.length > 0 ? (
+        <Stack space="space.050">
+          <Heading as="h4">Inferred — resemblance only</Heading>
+          {inferred.map((p) => (
+            <Precedent key={p.key} precedent={p} />
+          ))}
+        </Stack>
+      ) : null}
+    </Stack>
   );
 };
 

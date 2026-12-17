@@ -102,8 +102,9 @@ Against the dev site's seeded data, answer with real numbers:
   by hand as part of demo setup and *say so in the README*.
 - Neither, or no changelog access -> **NO-GO as pitched.** Stop, reassess, do not burn Dec 18.
 
-> An earlier project failed this exact check: it shipped with an empty causal
-> layer in the only data store that could be queried. Not repeating it.
+> Seeded demo data often does not exercise the highest-confidence tier at all —
+> the cheap signal is everywhere and the expensive one is absent. Check which
+> tier the demo data can actually support *before* building a pitch on it.
 
 ---
 

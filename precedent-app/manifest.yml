@@ -1,4 +1,18 @@
 modules:
+  # Appears automatically as a collapsible panel on the right of every issue.
+  # This is the primary surface: jira:issuePanel only renders AFTER the user
+  # clicks its button, so on its own the app looks like it does nothing.
+  jira:issueContext:
+    - key: jira-issue-context
+      resource: main-ui-kit/panel
+      resolver:
+        function: panel-resolver
+      render: native
+      title: Precedent
+      label: Precedent
+      description: Prior issues that are precedent for this one, and whether their fixes held.
+  # The full-width view, opened from the button or the ... menu, for when the
+  # right-hand column is too narrow to read comfortably.
   jira:issuePanel:
     - key: jira-issue-panel
       resource: main-ui-kit/panel

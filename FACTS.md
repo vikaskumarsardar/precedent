@@ -225,3 +225,42 @@ What this does **not** prove: that the rendered page offers a working *Install*
 button to a signed-in stranger and completes against their own site. Only a real
 browser, signed in as somebody who is not the app owner, settles that. Worth
 five minutes in a private window before submitting.
+
+---
+
+## GATE 2 — PASSED 2026-12-18 (the panel has now been SEEN)
+
+**V1 ✅ VERIFIED — `jira:issuePanel` alone was a trap.** The official module docs:
+"adds an issue panel to a Jira issue **when a configured button is clicked**"
+and "Only users with permission to **edit** the Jira issue can see the
+configured button." So the app showed **nothing** on a freshly opened issue, and
+a read-only judge could not have surfaced it at all. Forge logs were empty —
+the resolver had never once been invoked. Not a code fault; the wrong module.
+→ Added **`jira:issueContext`**, which renders automatically as a collapsible
+panel on the right. `jira:issuePanel` kept for the full-width view.
+
+**V2 ✅ VERIFIED — the panel renders, on real data.** MOBL-8 ("Password
+security update"), confirmed by screenshot:
+- verdict "1 measured precedent(s)"
+- **Measured:** MOBL-36 "bug on logistics ui screen 12038",
+  `fix did not hold - reopened 1x`, evidence `reopened`, resolved 2x,
+  first resolved 2023-03-25 · last reopened 2023-03-25
+- **Inferred — resemblance only:** ITO-6…ITO-10 (`is deployed by`),
+  MOBL-29 "Need rollback of last patch asap", MOBL-31 "redeploy #23 asap"
+→ **The promotion rule is confirmed in production UI:** MOBL-36 is not in
+MOBL-8's link list. It was found by resemblance and promoted because its
+changelog proves the fix failed.
+
+**V3 ✅ FIXED — bulk links drowned the inferred tier.** Five near-identical
+`is deployed by` change records (ITO-6…ITO-10, all "Deployment N for
+OnlineSales…") filled the list and pushed the two genuinely different
+candidates (MOBL-29, MOBL-31) to the bottom. Added **`MAX_PER_WEAK_TYPE = 2`**:
+any one *weak* link type contributes at most two candidates. Causal types are
+never capped — if a human recorded eight causal links, all eight are evidence.
+Also fixed the verdict string: "1 measured precedent(s)" → "1 measured
+precedent". Deployed as 2.14.0.
+
+**V4 ⚠️ KNOWN LIMIT, visible on camera.** MOBL-36 reads "first resolved
+2023-03-25 · last reopened 2023-03-25" — same day, because the demo data was
+bulk-seeded (P1). The dates are honest and that is why no interval is computed,
+but it does look thin in a screenshot.

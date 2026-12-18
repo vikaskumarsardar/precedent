@@ -166,8 +166,27 @@ function linkedCandidates(issue) {
       tier: CAUSAL_LINK_TYPES.has(typeName) ? 'measured' : 'inferred',
     });
   }
-  // Causal links first, so they survive the MAX_CANDIDATES cut.
-  return out.sort((a, b) => (a.tier === b.tier ? 0 : a.tier === 'measured' ? -1 : 1));
+  // Causal links first, so they survive the budget cut.
+  out.sort((a, b) => (a.tier === b.tier ? 0 : a.tier === 'measured' ? -1 : 1));
+
+  // Cap how many candidates any ONE weak link type may contribute.
+  //
+  // Real projects attach bulk links: an issue can carry eight "is deployed by"
+  // change records, all titled "Deployment N for ...". Left alone they fill the
+  // whole budget with rows that say the same thing, and push out the genuinely
+  // different candidates behind them. We saw exactly this on MOBL-8, where five
+  // deployment records buried two real ones.
+  //
+  // Causal types are never capped - if a human recorded eight causal links, all
+  // eight are evidence and we show them.
+  const MAX_PER_WEAK_TYPE = 2;
+  const seenPerType = new Map();
+  return out.filter((c) => {
+    if (CAUSAL_LINK_TYPES.has(c.linkType)) return true;
+    const n = (seenPerType.get(c.linkType) || 0) + 1;
+    seenPerType.set(c.linkType, n);
+    return n <= MAX_PER_WEAK_TYPE;
+  });
 }
 
 /**
@@ -272,7 +291,7 @@ export async function findPrecedent(issueKey) {
         ? 'no precedent found'
         : measuredCount === 0
           ? 'no measured precedent — only resemblance'
-          : `${measuredCount} measured precedent(s)`,
+          : `${measuredCount} measured precedent${measuredCount === 1 ? '' : 's'}`,
     counts: { measured: measuredCount, inferred: precedents.length - measuredCount },
     precedents,
   };

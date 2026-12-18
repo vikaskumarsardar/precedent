@@ -5,8 +5,8 @@
 #
 # Generated scenes come from out/*.mp4 and are already exactly the right
 # length, because render.mjs filmed them to the measured narration. The OBS
-# captures are trimmed here, since where the good part of a take starts is
-# only knowable after watching it. Adjust the IN= values below.
+# captures are trimmed and framed here, since where the good part of a take
+# starts is only knowable after watching it.
 #
 # Everything is re-encoded to identical parameters before concatenation. The
 # concat demuxer will happily join clips that disagree about pixel format or
@@ -16,41 +16,72 @@ cd "$(dirname "$0")"
 
 W=1920; H=1080; FPS=30
 WORK=".cut"
+BG=0x0D1117
 FONT="/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 [ -f "$FONT" ] || FONT="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+
+# ---- framing presets for screen capture --------------------------------
+# FULL strips the GNOME bar, the browser tab strip and the desktop dock, and
+# keeps the address bar - the part that proves this is a real Jira site and
+# not a mock. The tab titles and the dock full of unrelated apps are nobody's
+# business and add nothing.
+FULL="crop=1846:1012:72:68"
+# PANEL pushes into the right-hand column. Without this the evidence badges
+# are about eleven pixels tall, which survives neither YouTube's encoder nor
+# a judge watching in a small window. The whole argument is in that text, so
+# it has to be legible.
+PANEL="crop=512:496:1378:292"
 
 # ---- the cut -----------------------------------------------------------
 # Durations are the measured narration line plus its gap, from build-voice.py.
 # Do not change them without re-running that script: the pictures are cut to
-# the voice, and the voice is the thing the viewer is actually following.
+# the voice, and the voice is what the viewer is actually following.
 #
-#   name  source-file           duration  in-point
+# Fields: name | source | duration | in-point | extra filter
 SEGMENTS=(
-  "s01  out/s01.mp4             4.24   0"
-  "s02  out/s02.mp4             3.71   0"
-  "s03  out/s03.mp4             5.10   0"
-  "s04  raw/panel-mobl8.mp4     9.54   ${IN_MOBL8:-0}"
-  "s05  raw/panel-engs1.mp4     6.62   ${IN_ENGS1:-0}"
-  "s06  out/s06.mp4            15.09   0"
-  "s07  out/s07.mp4             4.67   0"
-  "s08  raw/rovo-without.mp4   10.29   ${IN_WITHOUT:-0}"
-  "s09  raw/rovo-with.mp4       6.76   ${IN_WITH:-0}"
-  "s9b  out/s9b.mp4            11.31   0"
-  "s10  out/s10.mp4             4.42   0"
+  "s01 | out/s01.mp4           |  4.24 | 0    |"
+  "s02 | out/s02.mp4           |  3.71 | 0    |"
+  "s03 | out/s03.mp4           |  5.10 | 0    |"
+  # Shot 4 is two beats from one take: establish that this is real Jira, then
+  # push in so the badges can be read.
+  "s04a| raw/panel-mobl8.mp4     |  3.40 | 7.0  | $FULL"
+  "s04b| raw/panel-mobl8.mp4     |  6.14 | 17.0 | $PANEL"
+  "s05 | raw/panel-engs1.mp4   |  6.62 | ${IN_ENGS1:-0}   | $PANEL"
+  "s06 | out/s06.mp4           | 15.09 | 0    |"
+  "s07 | out/s07.mp4           |  4.67 | 0    |"
+  "s08 | raw/rovo-without.mp4  | 10.29 | ${IN_WITHOUT:-0} | $FULL"
+  "s09 | raw/rovo-with.mp4     |  6.76 | ${IN_WITH:-0}    | $FULL"
+  "s9b | out/s9b.mp4           | 11.31 | 0    |"
+  "s10 | out/s10.mp4           |  4.42 | 0    |"
 )
 # Which segments are real screen capture. Only these get the honesty chip.
 # If this list ever drifts from the truth, the chip is worse than useless.
-REAL="s04 s05 s08 s09"
+REAL="s04a s04b s05 s08 s09"
+
+trim() { echo "$1" | sed 's/^ *//; s/ *$//'; }
+
+# OBS writes .mkv while recording and only remuxes to the name you typed if you
+# ask it to, so a clip asked for as panel-mobl8.mp4 lands as
+# panel-mobl8.mp4.mkv. Take the file however it arrives rather than making
+# anyone rename things.
+resolve() {
+  local want="$1"
+  for cand in "$want" "$want.mkv" "${want%.*}.mkv" "${want%.*}.mp4"; do
+    [ -f "$cand" ] && { echo "$cand"; return 0; }
+  done
+  echo "$want"; return 1
+}
 
 # ---- check the footage is there ---------------------------------------
 missing=0
 for seg in "${SEGMENTS[@]}"; do
-  read -r _ src _ _ <<<"$seg"
-  if [ ! -f "$src" ]; then echo "missing: $src"; missing=1; fi
+  IFS='|' read -r _ src _ _ _ <<<"$seg"
+  src=$(trim "$src")
+  resolve "$src" >/dev/null || { echo "missing: $src"; missing=1; }
 done
 if [ "$missing" = 1 ]; then
   echo
-  echo "Record the OBS clips into raw/ first - see SCRIPT.md for the shot list."
+  echo "Record the remaining OBS clips into raw/ - see SCRIPT.md for the shot list."
   exit 1
 fi
 
@@ -60,23 +91,33 @@ rm -rf "$WORK"; mkdir -p "$WORK"
 list="$WORK/concat.txt"
 : > "$list"
 for seg in "${SEGMENTS[@]}"; do
-  read -r name src dur in <<<"$seg"
+  IFS='|' read -r name src dur in extra <<<"$seg"
+  name=$(trim "$name"); src=$(resolve "$(trim "$src")")
+  dur=$(trim "$dur");   in=$(trim "$in");  extra=$(trim "$extra")
+
+  pre=""
+  [ -n "$extra" ] && pre="${extra},"
+
   chip=""
   case " $REAL " in *" $name "*)
     # The honesty label. A plate behind it, because thin white text over a
     # bright Jira panel is unreadable at YouTube's bitrate.
-    chip=",drawbox=x=iw-470:y=34:w=436:h=52:color=black@0.62:t=fill\
+    # Bottom left. Top right collides with the browser's address bar once the
+    # tab strip is cropped away, and bottom right is where Jira parks its
+    # floating button.
+    chip=",drawbox=x=34:y=ih-86:w=436:h=52:color=black@0.62:t=fill\
 ,drawtext=fontfile=${FONT}:text='Real recording · unedited'\
-:x=w-452:y=49:fontsize=25:fontcolor=white@0.92"
+:x=52:y=h-71:fontsize=25:fontcolor=white@0.92"
   ;; esac
+
   ffmpeg -nostdin -y -loglevel error \
     -ss "$in" -i "$src" -t "$dur" \
-    -vf "scale=${W}:${H}:force_original_aspect_ratio=decrease\
-,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=0x0D1117,fps=${FPS},setsar=1${chip}" \
+    -vf "${pre}scale=${W}:${H}:force_original_aspect_ratio=decrease\
+,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=${BG},fps=${FPS},setsar=1${chip}" \
     -an -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p \
     "$WORK/$name.mp4"
   echo "file '$name.mp4'" >> "$list"
-  printf '  %-5s %5ss  %s\n' "$name" "$dur" "$src"
+  printf '  %-5s %6ss  from %ss  %s\n' "$name" "$dur" "$in" "$src"
 done
 
 # ---- join, then lay the narration over the whole thing -----------------

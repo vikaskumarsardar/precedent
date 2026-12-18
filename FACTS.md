@@ -20,6 +20,7 @@ re-check everything downstream of it before continuing.
 | H2 | Submission period opened 2026-10-27 — competitors have had 8 weeks | ✅ |
 | H3 | Must run on **Atlassian Forge**, integrate >=1 Atlassian product | ✅ |
 | H4 | Needs: installation link for judges, public YouTube video **under 5 min**, category declared, Devpost form complete | ✅ |
+| H4a | Video uploaded 2026-12-18: **https://youtu.be/lECPFybsKjc** — 1:40, 1920×1080. Publicly reachable (oEmbed resolves). Public-vs-unlisted not verifiable from outside; confirm in Studio | ✅ |
 | H5 | Judging: Tech Implementation 20 / Design 20 / Potential Impact 20 / Innovation 20 / Presentation 20 | ✅ |
 | H6 | Main prizes: **9 slots** — 1st/2nd/3rd, "3 winners" at each level. Bonus: 24 slots @ $1,500 | ✅ |
 | H6a | That the 3 winners per level map 1:1 onto the 3 categories. The prize block never says this — it is inference, not a stated rule | ❓ |

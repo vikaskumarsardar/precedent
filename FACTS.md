@@ -201,3 +201,22 @@ development 2.12.0, so the demo behaves identically.
 **Caution for the video:** installing production onto the same site would put a
 second Precedent panel on every issue. Record against the existing development
 install, or uninstall development first — do not run both on one site.
+
+**D16 ✅ VERIFIED** — **Installation link generated** 2026-12-18. Distribution
+status **"Sharing with anyone"**, product **Jira** only (per the Forge docs: an
+app whose MCP tool reads Jira issues installs onto Jira; Rovo is not a separate
+install target). Form values: owner Swapan Kumar Sardar, Company "Independent
+Developer", support contact and both policy URLs pointing at the public repo,
+**Stores personal data: No** — verified by source inspection, the app imports no
+KVS/SQL/object store and keeps nothing between requests.
+
+The link is a `developer.atlassian.com/console/install/<appId>?signature=...`
+URL ending `&product=jira`. It is **intended to be public** — that is its whole
+purpose under "Sharing with anyone" — so it is committed to the README and
+JUDGES.md. It can be rotated from the console with "Generate new link" if ever
+needed. **This retires P8 and satisfies H4's installation-link requirement.**
+
+**D17 ❓ UNVERIFIED** — The link has **not been tested from a logged-out or
+non-developer browser**. Until someone opens it while not signed in as the app
+owner, "a judge can install this" remains unproven. This is the single likeliest
+late failure.

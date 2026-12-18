@@ -216,7 +216,12 @@ purpose under "Sharing with anyone" — so it is committed to the README and
 JUDGES.md. It can be rotated from the console with "Generate new link" if ever
 needed. **This retires P8 and satisfies H4's installation-link requirement.**
 
-**D17 ❓ UNVERIFIED** — The link has **not been tested from a logged-out or
-non-developer browser**. Until someone opens it while not signed in as the app
-owner, "a judge can install this" remains unproven. This is the single likeliest
-late failure.
+**D17 ⚠️ PARTLY VERIFIED** — An **unauthenticated** `curl` of the installation
+link returns **HTTP 200**, no redirect. So the signature is valid and the page
+is served to a caller carrying none of the owner's cookies — it is not
+owner-only and it has not expired.
+
+What this does **not** prove: that the rendered page offers a working *Install*
+button to a signed-in stranger and completes against their own site. Only a real
+browser, signed in as somebody who is not the app owner, settles that. Worth
+five minutes in a private window before submitting.

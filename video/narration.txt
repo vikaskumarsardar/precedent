@@ -1,10 +1,11 @@
 01|Your incident looks familiar. So you search. And you get five tickets that look like it.
 02|But none of them tell you the thing you actually need. Did the fix hold?
 03|Precedent. Not what looks like this — what actually fixed this, and did it stay fixed.
-04|Open any Jira issue. Precedent reads the history of every candidate, and reports what happened to each one after it closed. Here, two have measured precedent. Both of those fixes failed.
+04|Open any Jira issue. Precedent reads the history of every candidate, and reports what happened to each one after it closed. Here, two earlier fixes provably failed.
 05|And when there is no real evidence, it says so. No measured precedent. Only resemblance. It will not dress up a guess.
-06|Every answer carries its tier. Measured means a causal link, or a reopen proven in the changelog. Inferred means resemblance, and nothing more. They never share a list.
+06|Every row carries two verdicts, and Precedent never merges them. The link: either a human recorded one, or this is only resemblance. And the outcome, read from that issue's own changelog. A fix can provably fail while its relevance here stays unproven. Precedent says both.
 07|Rovo can already analyse an issue you name. The harder question is which issue to name.
 08|Ask Rovo alone for precedent on this issue, and it finds two. It searched the words password and security. The issue whose fix actually failed shares neither of them, so it never appears.
 09|Give Rovo these tools, and it finds it. Same question. Same model. One of them is reading the history instead of the words.
+9b|And we checked the number ourselves. Across forty-eight thousand issues, the obvious query claims five thousand fixes failed. It is counting every open ticket. The real number is eleven. Precedent finds those eleven.
 10|Runs on Atlassian. No external calls. No model in the loop. Precedent.

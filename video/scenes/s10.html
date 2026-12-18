@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>s10</title><link rel="stylesheet" href="scene.css">
+<style>
+  /* End card. The three claims on the left are the ones a judge can verify in
+     the manifest in under a minute, which is why they are the ones on screen. */
+  .mark { font-size: 96px; font-weight: 700; letter-spacing: -2.5px;
+    animation: fadeUp 0.6s ease-out both; }
+  .claims { display: flex; gap: 56px; margin-top: 40px;
+    animation: fadeIn 0.7s 0.5s both; }
+  .claim { font-size: 25px; color: var(--dim); display: flex; align-items: center; gap: 12px; }
+  .tick { color: var(--green); font-size: 27px; }
+  .links { margin-top: 68px; text-align: center; font-family: var(--mono);
+    font-size: 21px; line-height: 2.05; color: var(--grey);
+    animation: fadeUp 0.7s ease-out 1.0s both; }
+  .links b { color: var(--blue); font-weight: 400; }
+  .roa { margin-top: 62px; padding: 11px 26px; border: 1px solid var(--teal);
+    border-radius: 999px; font-size: 21px; color: var(--green); letter-spacing: 0.6px;
+    animation: pop 0.6s ease-out 1.7s both; }
+</style></head><body>
+<div class="stage">
+  <div class="mark">Precedent</div>
+  <div class="claims">
+    <div class="claim"><span class="tick">&#10003;</span> No external network calls</div>
+    <div class="claim"><span class="tick">&#10003;</span> No LLM API in the loop</div>
+    <div class="claim"><span class="tick">&#10003;</span> One read-only scope</div>
+  </div>
+  <div class="links">
+    <b>Install free</b> &nbsp;developer.atlassian.com/console/install/f8e3bff4<br>
+    <b>Source</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;github.com/vikaskumarsardar/precedent
+  </div>
+  <div class="roa">Runs on Atlassian</div>
+</div>
+<script src="scene.js"></script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>s03</title><link rel="stylesheet" href="scene.css">
+<style>
+  /* Shot 3: the name, then the claim. The tagline types rather than fades,
+     because it is a sentence to be read, not a graphic to be glanced at. */
+  .mark { font-size: 120px; font-weight: 700; letter-spacing: -3px;
+    animation: fadeUp 0.75s ease-out 0.1s both; }
+  .rule { width: 0; height: 2px; background: var(--blue); margin: 34px 0 32px;
+    animation: drawX 0.6s ease-out 0.9s both; --w: 220px; }
+  .tag { font-size: 34px; color: var(--dim); line-height: 1.5;
+    text-align: center; max-width: 1180px;
+    overflow: hidden; white-space: nowrap;
+    animation: drawX 1.6s steps(62, end) 1.25s both; --w: 62ch; }
+  .tag b { color: var(--text); font-weight: 400; }
+</style></head><body>
+<div class="stage">
+  <div class="mark">Precedent</div>
+  <div class="rule"></div>
+  <div class="tag">Not what looks like this &mdash; <b>what actually fixed this.</b></div>
+</div>
+<script src="scene.js"></script></body></html>

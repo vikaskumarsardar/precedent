@@ -28,6 +28,7 @@ GAP_AFTER = {
     "03": 0.60,   # after the tagline
     "05": 0.50,   # after "it will not dress up a guess"
     "09": 0.40,
+    "9b": 0.50,   # let the number land before the close
 }
 DEFAULT_GAP = 0.25
 

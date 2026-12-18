@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>s02</title><link rel="stylesheet" href="scene.css">
+<style>
+  /* Shot 2 continues shot 1's frame exactly, so the two cut together without
+     a transition. The results recede and the question that none of them can
+     answer takes the screen.
+
+     Deliberately no fabricated Precedent output here. Every picture of the
+     product in this video is a real recording; the generated scenes only ever
+     state the problem. A mocked-up answer would undercut the one claim the
+     whole app is making. */
+  .search {
+    width: 1120px; padding: 22px 28px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 18px;
+    font-size: 26px; color: var(--dim);
+    animation: fadeOut 0.7s ease-out 0.15s both;
+  }
+  .glass { width: 24px; height: 24px; border: 3px solid var(--dim);
+           border-radius: 50%; position: relative; flex: none; }
+  .glass::after { content: ''; position: absolute; width: 3px; height: 11px;
+    background: var(--dim); right: -4px; bottom: -8px; transform: rotate(-45deg); }
+  .row { display: flex; gap: 48px; margin-top: 76px;
+    animation: fadeOut 0.8s ease-out 0.25s both; }
+  .count { margin-top: 54px; font-size: 24px; color: var(--dim);
+    animation: gone 0.5s 0.2s both; }
+  .ask {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    text-align: center; font-size: 86px; font-weight: 700; letter-spacing: -1.5px;
+    color: var(--text);
+    animation: fadeUp 0.8s ease-out 1.15s both;
+  }
+  .ask em { font-style: normal; color: var(--blue); }
+</style></head><body>
+<div class="stage">
+  <div class="search"><span class="glass"></span><span>checkout fails intermittently</span></div>
+  <div class="row">
+    <div class="card"><div class="key">PROJ-128</div><div class="sum">Checkout fails intermittently</div></div>
+    <div class="card"><div class="key">PROJ-341</div><div class="sum">Checkout times out under load</div></div>
+    <div class="card"><div class="key">PROJ-502</div><div class="sum">Payment retry loops at checkout</div></div>
+    <div class="card"><div class="key">PROJ-077</div><div class="sum">Checkout error after deploy</div></div>
+    <div class="card"><div class="key">PROJ-219</div><div class="sum">Intermittent failures in checkout</div></div>
+  </div>
+  <div class="count">5 results &middot; all of them look like it</div>
+</div>
+<div class="ask">Did the fix <em>hold</em>?</div>
+<script src="scene.js"></script></body></html>

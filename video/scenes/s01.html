@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>s01</title><link rel="stylesheet" href="scene.css">
+<style>
+  /* Shot 1: the search you actually run today, and the five lookalikes it
+     gives back. Nothing here is distinguished from anything else, because
+     that is the whole complaint. */
+  .search {
+    width: 1120px; padding: 22px 28px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 18px;
+    font-size: 26px; color: var(--dim);
+    animation: fadeUp 0.5s ease-out both;
+  }
+  .glass { width: 24px; height: 24px; border: 3px solid var(--dim);
+           border-radius: 50%; position: relative; flex: none; }
+  .glass::after { content: ''; position: absolute; width: 3px; height: 11px;
+    background: var(--dim); right: -4px; bottom: -8px; transform: rotate(-45deg); }
+  .typed { overflow: hidden; white-space: nowrap;
+    animation: drawX 0.95s steps(28, end) 0.35s both; --w: 28ch; }
+  .caret { display: inline-block; width: 2px; height: 28px; background: var(--blue);
+    animation: fadeIn 0.2s 0.35s both, gone 0.2s 1.5s both; }
+  .row { display: flex; gap: 48px; margin-top: 76px; }
+  .card { animation: fadeUp 0.55s ease-out both; }
+  .card:nth-child(1) { animation-delay: 1.35s; }
+  .card:nth-child(2) { animation-delay: 1.50s; }
+  .card:nth-child(3) { animation-delay: 1.65s; }
+  .card:nth-child(4) { animation-delay: 1.80s; }
+  .card:nth-child(5) { animation-delay: 1.95s; }
+  .count { margin-top: 54px; font-size: 24px; color: var(--dim);
+    animation: fadeIn 0.6s 2.5s both; }
+</style></head><body>
+<div class="stage">
+  <div class="search"><span class="glass"></span><span class="typed">checkout fails intermittently</span><span class="caret"></span></div>
+  <div class="row">
+    <div class="card"><div class="key">PROJ-128</div><div class="sum">Checkout fails intermittently</div></div>
+    <div class="card"><div class="key">PROJ-341</div><div class="sum">Checkout times out under load</div></div>
+    <div class="card"><div class="key">PROJ-502</div><div class="sum">Payment retry loops at checkout</div></div>
+    <div class="card"><div class="key">PROJ-077</div><div class="sum">Checkout error after deploy</div></div>
+    <div class="card"><div class="key">PROJ-219</div><div class="sum">Intermittent failures in checkout</div></div>
+  </div>
+  <div class="count">5 results &middot; all of them look like it</div>
+</div>
+<script src="scene.js"></script></body></html>

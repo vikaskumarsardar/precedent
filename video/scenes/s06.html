@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>s06</title><link rel="stylesheet" href="scene.css">
+<style>
+  /* Shot 6 is the argument of the whole app, so it gets the longest hold.
+     Two questions, asked separately, answered separately. The scene builds
+     left panel, then right panel, then the case that forced the split: a fix
+     that provably failed, attached to an issue whose relevance nobody ever
+     established. One word could not have carried both. */
+  .stage { justify-content: center; }
+  .title { font-size: 56px; font-weight: 700; letter-spacing: -1px;
+    animation: fadeUp 0.7s ease-out 0.15s both; }
+  .sub { margin-top: 16px; font-size: 26px; color: var(--dim);
+    animation: fadeIn 0.6s 0.6s both; }
+  .panels { display: flex; gap: 72px; margin-top: 62px; }
+  .panel { width: 744px; padding: 34px 36px 38px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .p1 { animation: fadeUp 0.7s ease-out 1.6s both; }
+  .p2 { animation: fadeUp 0.7s ease-out 4.5s both; }
+  .phead { font-family: var(--mono); font-size: 22px; letter-spacing: 2px;
+    color: var(--blue); }
+  .pq { margin-top: 12px; font-size: 29px; color: var(--text); }
+  .tier { margin-top: 24px; padding: 18px 20px; border-radius: 9px;
+    border-left: 4px solid; display: flex; align-items: baseline; gap: 16px; }
+  .t-m { border-color: var(--blue); background: rgba(87,157,255,0.07); }
+  .t-i { border-color: var(--grey); background: rgba(140,155,171,0.05); }
+  .tname { font-family: var(--mono); font-size: 21px; width: 128px; flex: none; }
+  .t-m .tname { color: var(--blue); }
+  .t-i .tname { color: var(--grey); }
+  .tdesc { font-size: 22px; color: var(--dim); line-height: 1.4; }
+  .p1 .tier:nth-of-type(1) { animation: fadeIn 0.5s 2.3s both; }
+  .p1 .tier:nth-of-type(2) { animation: fadeIn 0.5s 2.9s both; }
+  .p2 .tier:nth-of-type(1) { animation: fadeIn 0.5s 5.2s both; }
+  .p2 .tier:nth-of-type(2) { animation: fadeIn 0.5s 5.8s both; }
+
+  .case { margin-top: 56px; display: flex; flex-direction: column; align-items: center;
+    animation: fadeUp 0.8s ease-out 8.2s both; }
+  .badges { display: flex; gap: 14px; align-items: center; }
+  .caseline { margin-top: 22px; font-size: 30px; color: var(--text); text-align: center; }
+  .caseline b { color: var(--blue); font-weight: 400; }
+  .punch { margin-top: 18px; font-size: 25px; color: var(--dim);
+    animation: fadeIn 0.6s 11.4s both; }
+</style></head><body>
+<div class="stage">
+  <div class="title">Two verdicts. Never merged.</div>
+  <div class="sub">One word cannot answer two different questions.</div>
+  <div class="panels">
+    <div class="panel p1">
+      <div class="phead">LINK</div>
+      <div class="pq">How do we know it is related?</div>
+      <div class="tier t-m"><span class="tname">measured</span>
+        <span class="tdesc">a human recorded a causal link between the two issues</span></div>
+      <div class="tier t-i"><span class="tname">inferred</span>
+        <span class="tdesc">a weak link, or a shared component &mdash; a guess</span></div>
+    </div>
+    <div class="panel p2">
+      <div class="phead">OUTCOME</div>
+      <div class="pq">What happened after it closed?</div>
+      <div class="tier t-m"><span class="tname">measured</span>
+        <span class="tdesc">read from that issue's own changelog, transition by transition</span></div>
+      <div class="tier t-i"><span class="tname">unreadable</span>
+        <span class="tdesc">the history could not be retrieved</span></div>
+    </div>
+  </div>
+  <div class="case">
+    <div class="badges">
+      <span class="lozenge loz-grey">link: inferred</span>
+      <span class="lozenge loz-blue">outcome: measured</span>
+    </div>
+    <div class="caseline">A fix can <b>provably fail</b> while its relevance here stays <b>unproven</b>.</div>
+    <div class="punch">Precedent says both, every time.</div>
+  </div>
+</div>
+<script src="scene.js"></script></body></html>

@@ -17,5 +17,7 @@ video/vo/
 video/raw/
 # rendered scenes and the final cut
 video/out/
+# per-frame PNGs from render.mjs, thousands per scene
+video/frames/
 video/*.wav
 video/*.mp4

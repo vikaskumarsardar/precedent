@@ -304,7 +304,17 @@ export async function findPrecedent(issueKey) {
     return bReopened - aReopened;
   });
 
-  const measuredCount = precedents.filter((p) => p.tier === 'measured').length;
+  // Two counts, not one. measuredLinks is the strong claim: a human recorded a
+  // causal link between that issue and this one. promoted is weaker: the link
+  // is only inferred, but that issue's fix provably failed, which is enough to
+  // earn it the top section. Adding them together and calling the total
+  // "measured" is the same conflation we just removed from the rows, one level
+  // up - and the headline is the part a reader believes without checking.
+  const measuredLinks = precedents.filter((p) => p.linkEvidence === 'measured').length;
+  const promotedCount = precedents.filter(
+    (p) => p.tier === 'measured' && p.linkEvidence !== 'measured',
+  ).length;
+  const measuredCount = measuredLinks + promotedCount;
 
   return {
     issue: {
@@ -317,10 +327,17 @@ export async function findPrecedent(issueKey) {
     verdict:
       precedents.length === 0
         ? 'no precedent found'
-        : measuredCount === 0
-          ? 'no measured precedent — only resemblance'
-          : `${measuredCount} measured precedent${measuredCount === 1 ? '' : 's'}`,
-    counts: { measured: measuredCount, inferred: precedents.length - measuredCount },
+        : measuredLinks > 0
+          ? `${measuredLinks} measured precedent${measuredLinks === 1 ? '' : 's'}`
+          : promotedCount > 0
+            ? `${promotedCount} earlier fix${promotedCount === 1 ? '' : 'es'} provably failed — no measured link`
+            : 'no measured precedent — only resemblance',
+    counts: {
+      measured: measuredCount,
+      measuredLinks,
+      promoted: promotedCount,
+      inferred: precedents.length - measuredCount,
+    },
     precedents,
   };
 }

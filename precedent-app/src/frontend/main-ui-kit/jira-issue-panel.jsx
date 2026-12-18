@@ -123,6 +123,11 @@ const App = () => {
 
   const measured = data.precedents.filter((p) => p.tier === 'measured');
   const inferred = data.precedents.filter((p) => p.tier === 'inferred');
+  // Does ANY row in the top section rest on a recorded causal link? If not,
+  // every row up there is promoted on its outcome alone, and the heading must
+  // not say "measured" - the rows below it say "link: inferred".
+  const anyMeasuredLink = (data.counts && data.counts.measuredLinks > 0) ||
+    measured.some((p) => p.linkEvidence === 'measured');
 
   // Saying "nothing" is a feature, not a failure state. An empty answer is
   // more useful than a padded list of things that merely look similar.
@@ -142,15 +147,19 @@ const App = () => {
         title={data.verdict}
       >
         <Text>
-          {measured.length > 0
-            ? 'Measured precedent comes from a human-made causal link, or from a reopen proven in the issue history.'
-            : 'Nothing here is proven related. These issues only resemble this one.'}
+          {anyMeasuredLink
+            ? 'Measured precedent comes from a human-made causal link, recorded by someone who worked the issue.'
+            : measured.length > 0
+              ? 'No one recorded a causal link to this issue. These are here on their own evidence: their fixes provably failed. Judge the relevance yourself.'
+              : 'Nothing here is proven related. These issues only resemble this one.'}
         </Text>
       </SectionMessage>
 
       {measured.length > 0 ? (
         <Stack space="space.050">
-          <Heading as="h4">Measured</Heading>
+          <Heading as="h4">
+            {anyMeasuredLink ? 'Measured' : 'Fix provably failed — link inferred'}
+          </Heading>
           {measured.map((p) => (
             <Precedent key={p.key} precedent={p} />
           ))}

@@ -354,3 +354,10 @@ critique was correct and is now addressed in all three surfaces:
 A proven reopen still earns a place in the top section — it is the rare,
 high-value case — but the row states that it was promoted on its outcome, not
 on its relationship. Deployed to production as **2.2.0**.
+
+**A6.** The verdict line had the same flaw the rows did. On MOBL-8 the header
+read "2 measured precedents" while both rows under it read `link: inferred`.
+The count was `measuredLinks + promoted`. Split them: the headline now claims
+`measured` only when a human recorded a causal link, otherwise it says
+`N earlier fixes provably failed — no measured link`, and the section heading
+reads `Fix provably failed — link inferred`. Production 2.3.0.

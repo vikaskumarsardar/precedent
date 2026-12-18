@@ -4,7 +4,7 @@
 04|Open any Jira issue. Precedent reads the history of every candidate, and reports what happened to each one after it closed. Here, two have measured precedent. Both of those fixes failed.
 05|And when there is no real evidence, it says so. No measured precedent. Only resemblance. It will not dress up a guess.
 06|Every answer carries its tier. Measured means a causal link, or a reopen proven in the changelog. Inferred means resemblance, and nothing more. They never share a list.
-07|Semantic search answers what resembles this. But it was reopened is written in no document. It exists only as state transitions. It has to be computed.
-08|So Precedent hands the computation to Rovo, as tools. Ask whether a fix held, and the answer comes from recorded state. Not from the text.
-09|Forty eight thousand issues. Eleven real reopens. We checked — because the obvious query returns five thousand, and it is wrong.
+07|Rovo can already analyse an issue you name. The harder question is which issue to name.
+08|Ask Rovo alone for precedent on this issue, and it finds two. It searched the words password and security. The issue whose fix actually failed shares neither of them, so it never appears.
+09|Give Rovo these tools, and it finds it. Same question. Same model. One of them is reading the history instead of the words.
 10|Runs on Atlassian. No external calls. No model in the loop. Precedent.

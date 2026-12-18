@@ -232,6 +232,18 @@ export async function findPrecedent(issueKey) {
     return { issue: issueKey, error: 'Issue not found or not readable' };
   }
 
+  // Jira returns `self` on every issue regardless of the fields requested:
+  // https://<site>.atlassian.net/rest/api/3/issue/10001. That is the only
+  // honest source for this site's address, and it costs no extra request and
+  // no extra scope.
+  //
+  // We hand it to the Rovo tools so the agent never has to guess a hostname.
+  // Left to itself it guessed one that did not exist, and rendered every
+  // issue as a dead "Can't find link" chip. An agent inventing a URL is the
+  // same failure this whole app is about, one layer up.
+  const siteBase = String(issue.self || '').split('/rest/')[0] || null;
+  const browseUrl = (key) => (siteBase && key ? `${siteBase}/browse/${key}` : null);
+
   const doneStatusNames = await loadDoneStatusNames(asApp);
 
   // --- Gather candidates, measured first so they win on de-duplication ------
@@ -272,6 +284,7 @@ export async function findPrecedent(issueKey) {
 
     precedents.push({
       key: candidate.key,
+      url: browseUrl(candidate.key),
       summary: candidate.summary,
       tier: linkEvidence === 'measured' || promoted ? 'measured' : 'inferred',
       linkEvidence,
@@ -319,6 +332,7 @@ export async function findPrecedent(issueKey) {
   return {
     issue: {
       key: issue.key,
+      url: browseUrl(issue.key),
       summary: issue.fields?.summary || null,
       project: issue.fields?.project?.key || null,
       status: issue.fields?.status?.name || null,

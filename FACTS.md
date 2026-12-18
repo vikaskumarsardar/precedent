@@ -361,3 +361,12 @@ The count was `measuredLinks + promoted`. Split them: the headline now claims
 `measured` only when a human recorded a causal link, otherwise it says
 `N earlier fixes provably failed — no measured link`, and the section heading
 reads `Fix provably failed — link inferred`. Production 2.3.0.
+
+**A7.** Rovo rendered every issue in its answer as a dead `Can't find link`
+chip pointing at `swapan-kumar-sardar.atlassian.net` — a host that does not
+resolve, while the real site is `one-atlas-lgrz.atlassian.net`. Our tools
+returned issue keys only, so the agent invented a hostname. Fixed by deriving
+the site from `issue.self` (always present, no extra request, no extra scope)
+and returning a `url` per entry, plus guidance telling the agent to use it and
+never build one. The UI panel was never affected: it links with a relative
+`/browse/KEY`. Production 2.4.0.

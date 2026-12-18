@@ -41,11 +41,16 @@ export async function findPrecedentAction(payload) {
       'provably failed, but its relevance here is not established. Say both. ' +
       'Never describe such an entry as simply "measured". If there are no ' +
       'measured links at all, say so plainly instead of presenting resemblance ' +
-      'as evidence.',
+      'as evidence. ' +
+      'Every entry carries a "url" for this site. When you link an issue, use ' +
+      'that url exactly. Do not build a Jira URL yourself and do not guess a ' +
+      'site hostname - a link you invent will be dead, and inventing one here ' +
+      'is the same mistake this tool exists to stop.',
     measured: report.precedents
       .filter((p) => p.tier === 'measured')
       .map((p) => ({
         key: p.key,
+        url: p.url,
         summary: p.summary,
         linkEvidence: p.linkEvidence,
         outcomeEvidence: p.outcomeEvidence,
@@ -58,6 +63,7 @@ export async function findPrecedentAction(payload) {
       .filter((p) => p.tier === 'inferred')
       .map((p) => ({
         key: p.key,
+        url: p.url,
         summary: p.summary,
         linkEvidence: p.linkEvidence,
         outcomeEvidence: p.outcomeEvidence,

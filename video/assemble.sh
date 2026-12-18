@@ -49,20 +49,20 @@ ROVO="crop=756:504:1156:296"
 #
 # Fields: name | source | duration | in-point | extra filter
 SEGMENTS=(
-  "s01 | out/s01.mp4           |  4.24 | 0    |"
-  "s02 | out/s02.mp4           |  3.71 | 0    |"
-  "s03 | out/s03.mp4           |  5.10 | 0    |"
+  "s01 | out/s01.mp4           |  5.24 | 0    |"
+  "s02 | out/s02.mp4           |  4.49 | 0    |"
+  "s03 | out/s03.mp4           |  4.75 | 0    |"
   # Shot 4 is two beats from one take: establish that this is real Jira, then
   # push in so the badges can be read.
-  "s04a| raw/panel-mobl8.mp4     |  3.40 | 7.0  | $FULL"
-  "s04b| raw/panel-mobl8.mp4     |  6.14 | 17.0 | $PANEL"
-  "s05 | raw/panel-engs1.mp4   |  6.62 | ${IN_ENGS1:-18.0} | $PANEL_JSM"
-  "s06 | out/s06.mp4           | 15.09 | 0    |"
-  "s07 | out/s07.mp4           |  4.67 | 0    |"
-  "s08 | raw/rovo-without.mp4  | 10.29 | ${IN_WITHOUT:-79.0} | $ROVO"
-  "s09 | raw/rovo-with.mp4     |  6.76 | ${IN_WITH:-2.3}  | $ROVO"
-  "s9b | out/s9b.mp4           | 11.31 | 0    |"
-  "s10 | out/s10.mp4           |  4.42 | 0    |"
+  "s04a| raw/panel-mobl8.mp4   |  3.96 | 7.0  | $FULL"
+  "s04b| raw/panel-mobl8.mp4   |  7.16 | 17.0 | $PANEL"
+  "s05 | raw/panel-engs1.mp4   |  8.57 | ${IN_ENGS1:-18.0} | $PANEL_JSM"
+  "s06 | out/s06.mp4           | 18.22 | 0    |"
+  "s07 | out/s07.mp4           |  5.66 | 0    |"
+  "s08 | raw/rovo-without.mp4  | 12.76 | ${IN_WITHOUT:-77.0} | $ROVO"
+  "s09 | raw/rovo-with.mp4     |  8.59 | ${IN_WITH:-2.3}  | $ROVO"
+  "s9b | out/s9b.mp4           | 14.46 | 0    |"
+  "s10 | out/s10.mp4           |  6.10 | 0    |"
 )
 # Which segments are real screen capture. Only these get the honesty chip.
 # If this list ever drifts from the truth, the chip is worse than useless.

@@ -68,7 +68,12 @@ def main():
     print(f"voice: {VOICE}   {len(phrases)} phrases\n")
 
     listing = os.path.join(OUT, "concat.txt")
+    shots_dir = os.path.join(HERE, "raw-vo")
+    os.makedirs(shots_dir, exist_ok=True)
+    for stale in os.listdir(shots_dir):
+        os.remove(os.path.join(shots_dir, stale))
     per_shot = {}
+    shot_files = {}
     order = []
     total = 0.0
 
@@ -87,6 +92,8 @@ def main():
 
             cat.write(f"file '{os.path.basename(wav)}'\n")
             cat.write(f"file '{os.path.basename(sil)}'\n")
+            shot_files.setdefault(shot, []).extend(
+                [os.path.basename(wav), os.path.basename(sil)])
 
             span = spoken + pause
             total += span
@@ -95,6 +102,19 @@ def main():
                 order.append(shot)
             per_shot[shot] += span
             print(f"  {shot}  {spoken:5.2f}s +{pause:.2f}  x{rate:.2f}   {text[:52]}")
+
+    # One file per shot as well as the whole track. The cut is assembled shot
+    # by shot, so a bad read costs one shot to redo rather than the lot.
+    for shot, files in shot_files.items():
+        sl = os.path.join(OUT, f"shot-{shot}.txt")
+        with open(sl, "w") as fh:
+            for f in files:
+                fh.write(f"file '{f}'\n")
+        subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", sl,
+                        "-ar", "48000", "-ac", "1",
+                        os.path.join(shots_dir, f"{shot}.wav")],
+                       check=True, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
 
     full = os.path.join(HERE, "narration.wav")
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", listing,

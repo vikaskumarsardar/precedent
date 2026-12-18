@@ -6,9 +6,12 @@ Three paths, by how much time you have. Each one ends with something on screen.
 
 ## 1 minute — see the claim that matters
 
-Install the app from the link in the Devpost submission, open Jira, and go to:
+Install the app from the link in the Devpost submission, then open issue
+**MOBL-8** on your own site and look at the **Precedent** panel.
 
-**[MOBL-8](https://one-atlas-lgrz.atlassian.net/browse/MOBL-8)** → the **Precedent** panel.
+(These keys come from the demo data Atlassian seeds on a site created with
+`forge site provision`. On a site carrying your own data, use any issue that has
+issue links — the panel works the same way; only the keys differ.)
 
 It shows one measured precedent: **MOBL-36**, whose fix **did not hold**. The
 panel says so, and shows the dates it read that from.
@@ -25,10 +28,10 @@ each other.
 
 | Issue | What the panel says | Why it is here |
 |---|---|---|
-| [MOBL-8](https://one-atlas-lgrz.atlassian.net/browse/MOBL-8) | 1 measured — MOBL-36, **fix did not hold** | A resemblance-only candidate **promoted** to measured, because its changelog proved a reopen |
-| [MC-8](https://one-atlas-lgrz.atlassian.net/browse/MC-8) | 2 measured, 5 inferred | Both tiers at once, in separate sections |
-| [SECOPS-157](https://one-atlas-lgrz.atlassian.net/browse/SECOPS-157) | 1 measured — SECOPS-151, **fix held** | A causal link whose outcome was good. Not every answer is a warning |
-| [ENGS-1](https://one-atlas-lgrz.atlassian.net/browse/ENGS-1) | **"no measured precedent — only resemblance"** | The one that matters most. It had candidates and refused to dress them up |
+| **MOBL-8** | 1 measured — MOBL-36, **fix did not hold** | A resemblance-only candidate **promoted** to measured, because its changelog proved a reopen |
+| **MC-8** | 2 measured, 5 inferred | Both tiers at once, in separate sections |
+| **SECOPS-157** | 1 measured — SECOPS-151, **fix held** | A causal link whose outcome was good. Not every answer is a warning |
+| **ENGS-1** | **"no measured precedent — only resemblance"** | The one that matters most. It had candidates and refused to dress them up |
 
 **ENGS-1 is the point of the project.** Anything can return five
 plausible-looking tickets. Saying "nothing here is proven related" is the harder

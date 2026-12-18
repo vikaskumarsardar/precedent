@@ -264,3 +264,27 @@ precedent". Deployed as 2.14.0.
 2023-03-25 · last reopened 2023-03-25" — same day, because the demo data was
 bulk-seeded (P1). The dates are honest and that is why no interval is computed,
 but it does look thin in a screenshot.
+
+**V5 ✅ VERIFIED — the cap worked, and found a second measured precedent.**
+MOBL-8 after 2.14.0, confirmed by screenshot: verdict **"2 measured
+precedents"** (pluralisation fixed), ITO rows cut from five to two.
+- Measured: **MOBL-12** "Read handwriting on signature screen", fix did not
+  hold, evidence `linked: is blocked by + reopened` — a causal-adjacent link
+  promoted by a proven reopen
+- Measured: **MOBL-36**, fix did not hold, evidence `reopened`
+- Inferred: ITO-6, ITO-7, **MOBL-4 `never resolved`** (resolved 0x — the
+  three-valued fixHeld rendering correctly rather than defaulting to
+  something reassuring), MOBL-29, MOBL-31
+
+**V6 ⚠️ CAUGHT LATE — production was stale and broken for judges.** Production
+2.0.0 was deployed 2026-12-18 02:37 UTC, **before** `jira:issueContext` and
+before the weak-type cap. Anyone installing via the public link would have got
+the build where the panel never appears. Redeployed production as **2.1.0**.
+→ Lesson: the installation link always serves **production**. Every fix must be
+deployed there too, not only to development. Check before submitting.
+
+**V7 ⚠️ FOR THE VIDEO — the panel header shows a `DEV` badge.** That is Jira
+marking the *development* installation. A judge installing production will not
+see it, but it **will appear in any recording made against the current dev
+install**. To film without it: uninstall development, then install production
+on the same site. Do not run both — two Precedent panels would appear.

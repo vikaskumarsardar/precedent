@@ -1,11 +1,72 @@
-01|Your incident looks familiar. So you search. And you get five tickets that look like it.
-02|But none of them tell you the thing you actually need. Did the fix hold?
-03|Precedent. Not what looks like this — what actually fixed this, and did it stay fixed.
-04|Open any Jira issue. Precedent reads the history of every candidate, and reports what happened to each one after it closed. Here, two earlier fixes provably failed.
-05|And when there is no real evidence, it says so. No measured precedent. Only resemblance. It will not dress up a guess.
-06|Every row carries two verdicts, and Precedent never merges them. The link: either a human recorded one, or this is only resemblance. And the outcome, read from that issue's own changelog. A fix can provably fail while its relevance here stays unproven. Precedent says both.
-07|Rovo can already analyse an issue you name. The harder question is which issue to name.
-08|Ask Rovo alone for precedent on this issue, and it finds two. It searched the words password and security. The issue whose fix actually failed shares neither of them, so it never appears.
-09|Give Rovo these tools, and it finds it. Same question. Same model. One of them is reading the history instead of the words.
-9b|And we checked the number ourselves. Across forty-eight thousand issues, the obvious query claims five thousand fixes failed. It is counting every open ticket. The real number is eleven. Precedent finds those eleven.
-10|Runs on Atlassian. No external calls. No model in the loop. Precedent.
+# One phrase per line, not one sentence per shot.
+#
+#   shot | pause-after (seconds) | rate | text
+#
+# rate is piper's length-scale: 1.00 is the model's own pace, higher is
+# slower. It is the only emphasis control we have, and it is enough. A phrase
+# that matters gets slowed and given room after it; a phrase that is merely
+# carrying the sentence along moves at pace. Reading every word at one speed
+# with one gap is what made the first pass sound like a man reading a list.
+#
+# Pauses are generous on purpose. Narration that never stops sounds anxious,
+# and the viewer needs somewhere to look at the screen.
+
+01 | 0.50 | 1.08 | Your incident looks familiar.
+01 | 0.45 | 1.00 | So you search.
+01 | 0.75 | 1.14 | And you get five tickets that look like it.
+
+02 | 0.55 | 1.12 | But none of them tell you the thing you actually need.
+02 | 0.95 | 1.16 | Did the fix hold?
+
+03 | 0.85 | 1.14 | Precedent.
+03 | 0.30 | 1.08 | Not what looks like this,
+03 | 0.90 | 1.10 | what actually fixed this.
+
+04 | 0.45 | 1.08 | Open any Jira issue.
+04 | 0.25 | 1.00 | Precedent reads the history of every candidate,
+04 | 0.60 | 1.10 | and reports what happened to each one after it closed.
+04 | 0.75 | 1.10 | Here, two earlier fixes provably failed.
+
+05 | 0.30 | 1.00 | And when there is no real evidence,
+05 | 0.70 | 1.14 | it says so.
+05 | 0.45 | 1.12 | No measured precedent.
+05 | 0.60 | 1.12 | Only resemblance.
+05 | 0.80 | 1.12 | It will not dress up a guess.
+
+06 | 0.30 | 1.00 | Every row carries two verdicts,
+06 | 0.65 | 1.10 | and Precedent never merges them.
+06 | 0.40 | 1.14 | The link.
+06 | 0.25 | 1.00 | Either a human recorded one,
+06 | 0.65 | 1.04 | or this is only resemblance.
+06 | 0.30 | 1.08 | And the outcome,
+06 | 0.70 | 1.02 | read from that issue's own changelog.
+06 | 0.25 | 1.06 | A fix can provably fail
+06 | 0.60 | 1.06 | while its relevance here stays unproven.
+06 | 0.70 | 1.12 | Precedent says both.
+
+07 | 0.55 | 1.08 | Rovo can already analyse an issue you name.
+07 | 0.80 | 1.10 | The harder question is which issue to name.
+
+08 | 0.25 | 1.06 | Ask Rovo alone for precedent on this issue,
+08 | 0.55 | 1.04 | and it finds two.
+08 | 0.55 | 1.04 | It searched the words password and security.
+08 | 0.30 | 1.08 | The issue whose fix actually failed shares neither of them,
+08 | 0.80 | 1.10 | so it never appears.
+
+09 | 0.25 | 1.02 | Give Rovo these tools,
+09 | 0.60 | 1.12 | and it finds it.
+09 | 0.35 | 1.08 | Same question.
+09 | 0.55 | 1.08 | Same model.
+09 | 0.75 | 1.12 | One of them is reading the history instead of the words.
+
+9b | 0.45 | 1.08 | And we checked the number ourselves.
+9b | 0.30 | 1.00 | Across forty-eight thousand issues,
+9b | 0.55 | 1.08 | the obvious query claims five thousand fixes failed.
+9b | 0.50 | 1.06 | It is counting every open ticket.
+9b | 0.70 | 1.16 | The real number is eleven.
+9b | 0.80 | 1.06 | Precedent finds those eleven.
+
+10 | 0.45 | 1.06 | Runs on Atlassian.
+10 | 0.40 | 1.04 | No external calls.
+10 | 0.85 | 1.10 | No model in the loop.
+10 | 0.50 | 1.16 | Precedent.

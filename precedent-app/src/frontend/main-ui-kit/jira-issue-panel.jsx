@@ -22,7 +22,7 @@ import { invoke } from '@forge/bridge';
  * useful answer.
  */
 const Precedent = ({ precedent }) => {
-  const { key, summary, tier, evidence, outcome } = precedent;
+  const { key, summary, tier, evidence, outcome, linkEvidence, basis } = precedent;
 
   // fixHeld is deliberately three-valued. null means it was never resolved, so
   // there is nothing to say about whether a fix lasted - and we say that,
@@ -55,12 +55,27 @@ const Precedent = ({ precedent }) => {
     <Box padding="space.100">
       <Stack space="space.050">
         <Inline space="space.100" alignBlock="center">
-          <Lozenge appearance={tier === 'measured' ? 'success' : 'default'}>{tier}</Lozenge>
           <Link href={`/browse/${key}`} openNewTab={false}>
             {key}
           </Link>
           <Lozenge appearance={outcomeTone}>{outcomeText}</Lozenge>
         </Inline>
+        {/*
+          Link strength and outcome are stated SEPARATELY and never merged.
+          A candidate found only by shared component, whose fix provably
+          failed, has a measured outcome and an inferred link. One badge
+          saying "measured" hid that, and hiding it is the exact failure this
+          app exists to avoid.
+        */}
+        <Inline space="space.050" alignBlock="center">
+          <Lozenge appearance={linkEvidence === 'measured' ? 'success' : 'default'}>
+            {`link: ${linkEvidence || tier}`}
+          </Lozenge>
+          <Lozenge appearance={outcome.readable ? 'success' : 'default'}>
+            {outcome.readable ? 'outcome: measured' : 'outcome: unreadable'}
+          </Lozenge>
+        </Inline>
+        {basis ? <Text size="small">{basis}</Text> : null}
         {summary ? <Text>{summary}</Text> : null}
         <Text size="small">
           evidence: {evidence} · resolved {outcome.timesResolved ?? 0}x

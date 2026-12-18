@@ -340,3 +340,17 @@ has a **measured outcome** (a proven reopen) but an **inferred relationship**
 (shared component only). Labelling the row "measured" overclaims exactly the
 way this project exists to avoid. Fix: show the two separately —
 `outcome: measured · link: inferred`.
+
+**A5 ✅ FIXED — "measured" no longer conflates link and outcome.** Rovo's
+critique was correct and is now addressed in all three surfaces:
+- **engine**: emits `linkEvidence` (measured only for a human-recorded causal
+  link) and `outcomeEvidence` (measured whenever the changelog is readable),
+  plus `basis`, a plain-words reason the row sits where it does.
+- **panel**: two separate lozenges per row — `link: measured|inferred` and
+  `outcome: measured` — never one combined badge.
+- **Rovo tools**: guidance now instructs the agent *"An entry can have a
+  measured OUTCOME and an inferred LINK… Never describe such an entry as simply
+  measured."*
+A proven reopen still earns a place in the top section — it is the rare,
+high-value case — but the row states that it was promoted on its outcome, not
+on its relationship. Deployed to production as **2.2.0**.

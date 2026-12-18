@@ -249,14 +249,42 @@ export async function findPrecedent(issueKey) {
   for (const candidate of candidates) {
     const outcome = await readOutcome(asApp, candidate.key, doneStatusNames);
 
-    // A reopen is measured evidence in its own right. An issue that only
-    // resembled ours is promoted the moment we can prove its fix failed.
-    const promoted = candidate.tier === 'inferred' && outcome.timesReopened > 0;
+    // Two SEPARATE questions, which we used to answer with one word:
+    //
+    //   1. How strong is the RELATIONSHIP to the issue being viewed?
+    //      Measured only when a human recorded a causal link. A shared
+    //      component is a guess, however suggestive.
+    //
+    //   2. What is the OUTCOME of that candidate?
+    //      Always read from its own changelog, so always measured when the
+    //      changelog is readable.
+    //
+    // Collapsing these into a single "measured" badge overclaimed. An issue
+    // found only by shared component, whose fix provably failed, has a
+    // measured OUTCOME and an inferred LINK - and saying so is the whole point
+    // of this app. The row now states both.
+    const linkEvidence = candidate.tier === 'measured' ? 'measured' : 'inferred';
+    const outcomeEvidence = outcome.readable ? 'measured' : 'unreadable';
+
+    // A proven reopen still earns a place in the top section: it is the rare,
+    // high-value case. But it is promoted on its OUTCOME, and the row says so.
+    const promoted = linkEvidence === 'inferred' && outcome.timesReopened > 0;
 
     precedents.push({
       key: candidate.key,
       summary: candidate.summary,
-      tier: promoted ? 'measured' : candidate.tier,
+      tier: linkEvidence === 'measured' || promoted ? 'measured' : 'inferred',
+      linkEvidence,
+      outcomeEvidence,
+      // Why this row is in the section it is in, in plain words.
+      basis:
+        linkEvidence === 'measured'
+          ? `causal link: ${candidate.relationship || candidate.linkType}`
+          : promoted
+            ? 'promoted: its fix provably failed'
+            : candidate.because === 'link'
+              ? `weak link: ${candidate.relationship || candidate.linkType}`
+              : 'shared component or label',
       evidence: promoted
         ? candidate.because === 'link'
           ? `linked: ${candidate.relationship} + reopened`

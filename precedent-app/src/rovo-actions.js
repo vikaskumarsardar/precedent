@@ -32,23 +32,37 @@ export async function findPrecedentAction(payload) {
     issue: report.issue,
     verdict: report.verdict,
     guidance:
-      'MEASURED entries are facts: a human linked the issues causally, or the ' +
-      'issue demonstrably went Done and then back to not-Done. INFERRED entries ' +
-      'are resemblance only and must be described as such. If there are no ' +
-      'measured entries, say so plainly instead of presenting resemblance as evidence.',
+      'Each entry carries TWO independent evidence levels. Do not merge them. ' +
+      'linkEvidence describes how this issue relates to the one being viewed: ' +
+      '"measured" means a human recorded a causal link; "inferred" means a weak ' +
+      'link or a shared component, which is a guess. outcomeEvidence describes ' +
+      'what happened to that issue afterwards, read from its own changelog. ' +
+      'An entry can have a measured OUTCOME and an inferred LINK - its fix ' +
+      'provably failed, but its relevance here is not established. Say both. ' +
+      'Never describe such an entry as simply "measured". If there are no ' +
+      'measured links at all, say so plainly instead of presenting resemblance ' +
+      'as evidence.',
     measured: report.precedents
       .filter((p) => p.tier === 'measured')
       .map((p) => ({
         key: p.key,
         summary: p.summary,
-        whyThisCounts: p.evidence,
+        linkEvidence: p.linkEvidence,
+        outcomeEvidence: p.outcomeEvidence,
+        whyThisCounts: p.basis || p.evidence,
         timesResolved: p.outcome.timesResolved,
         timesReopened: p.outcome.timesReopened,
         fixHeld: p.outcome.fixHeld,
       })),
     inferred: report.precedents
       .filter((p) => p.tier === 'inferred')
-      .map((p) => ({ key: p.key, summary: p.summary, basis: p.evidence })),
+      .map((p) => ({
+        key: p.key,
+        summary: p.summary,
+        linkEvidence: p.linkEvidence,
+        outcomeEvidence: p.outcomeEvidence,
+        basis: p.basis || p.evidence,
+      })),
   };
 }
 

@@ -34,7 +34,9 @@ PANEL="crop=512:496:1378:292"
 # ENGS-1 is a Jira Service Management issue, whose right-hand column starts
 # higher up the page than a software issue's, so its panel needs its own box.
 PANEL_JSM="crop=512:440:1378:230"
-# The Rovo chat panel, wide state. This box holds the three issues Rovo
+# The Rovo chat panel, wide state. Shots 8 and 9 use the SAME box: they are
+# an A/B, and if the framing differs the picture is doing work the evidence
+# is not. This box holds the three issues Rovo
 # surfaced, its own "I could not verify an earlier same-defect precedent",
 # and the JQL it ran - which is the whole point of the A/B, since that query
 # searches the words "password" and "security" and MOBL-36 contains neither.
@@ -58,7 +60,7 @@ SEGMENTS=(
   "s06 | out/s06.mp4           | 15.09 | 0    |"
   "s07 | out/s07.mp4           |  4.67 | 0    |"
   "s08 | raw/rovo-without.mp4  | 10.29 | ${IN_WITHOUT:-79.0} | $ROVO"
-  "s09 | raw/rovo-with.mp4     |  6.76 | ${IN_WITH:-0}    | $ROVO"
+  "s09 | raw/rovo-with.mp4     |  6.76 | ${IN_WITH:-39.3} | $ROVO"
   "s9b | out/s9b.mp4           | 11.31 | 0    |"
   "s10 | out/s10.mp4           |  4.42 | 0    |"
 )

@@ -10,6 +10,13 @@ Every answer carries its evidence tier, and the two are never blended.
 
 ---
 
+> **Judges: [JUDGES.md](JUDGES.md)** has 1-, 5- and 15-minute paths. In one
+> minute: install from the link in the Devpost submission, open **MOBL-8**, and
+> read the Precedent panel — it names a prior issue whose fix did not hold, and
+> the dates it read that from. In five: four issues that disagree with each
+> other, including one that refuses to guess. In fifteen: the fact ledger,
+> including the query that returned 5,085 and was wrong.
+
 ## Why this is not a Rovo feature
 
 Rovo already ships semantic "find similar work items", and it is good at it.

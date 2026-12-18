@@ -6,3 +6,16 @@
 # local noise
 provision.log
 node_modules/
+
+# video build artefacts - regenerate, do not commit
+# (comments must be on their own line; git does not strip trailing ones)
+# piper voice models, 60-115 MB each
+video/voices/
+# per-line narration wavs
+video/vo/
+# OBS captures
+video/raw/
+# rendered scenes and the final cut
+video/out/
+video/*.wav
+video/*.mp4

@@ -296,3 +296,47 @@ left without the app. `forge install list` now shows **production only** — one
 installation, Up-to-date, no second Precedent panel.
 The site now runs exactly the build a judge receives from the installation
 link, and the `DEV` badge is gone, so recordings are clean.
+
+---
+
+## GATE 3b — THE A/B TEST, 2026-12-18. The headline result.
+
+Same question, same site, same model. Only the tools differ.
+
+> *"For MOBL-8, which earlier issues are precedent for it, and did any of their
+> fixes fail?"*
+
+| | MOBL-4 | MOBL-12 | **MOBL-36** |
+|---|---|---|---|
+| **Rovo alone** | ✅ | ✅ | ❌ |
+| **Rovo + Precedent** | ✅ | ✅ | ✅ |
+
+**A1 ✅ VERIFIED — Rovo alone misses the issue that matters.** Its own words:
+"The similarity lookup and password/security summary-and-description search
+returned no matches, so I could not verify another relevant precedent."
+It searched the words *password* and *security*. MOBL-36 is "bug on logistics
+ui screen 12038" — **no textual overlap**. Precedent finds it on shared
+component/label: a structural signal, not a textual one.
+**MOBL-36 is the one whose fix failed.** Rovo missed exactly the issue the
+question was asking about.
+
+**A2 ✅ VERIFIED — the tool guidance works.** The agent reproduced our tiering
+unprompted: "measured precedents … because they were either causally linked by
+a user or demonstrably reopened", and listed MOBL-29/MOBL-31 as "Similarity
+only". It cited "find-precedent tool results for MOBL-8".
+
+**A3 ❌ FALSE — "Rovo cannot compute changelog state."** This was my claim and
+it is **wrong**. Asked directly about MOBL-36, plain Rovo returned the full
+transition history with exact timestamps (01:51:36 Done → 01:54:53 reopened →
+01:55:22 Done) and a sharper caveat than ours: "the evidence supports closed
+and not reopened again, not verified permanently fixed."
+→ The honest claim is **discovery, not computation**. Rovo can analyse an issue
+you *name*. It cannot tell you *which* issue to name. Every pitch line must be
+rewritten to say that. A judge can falsify the old claim in 30 seconds.
+
+**A4 ⚠️ OPEN — "measured" currently conflates two things.** Rovo's critique:
+"Neither is established as a password-security analogue." It is right. MOBL-36
+has a **measured outcome** (a proven reopen) but an **inferred relationship**
+(shared component only). Labelling the row "measured" overclaims exactly the
+way this project exists to avoid. Fix: show the two separately —
+`outcome: measured · link: inferred`.

@@ -186,3 +186,18 @@ Verified by fresh `git clone` of the public repo: **0 occurrences**, 15 commits,
 code byte-identical, `forge lint` clean. Pre-rewrite backup bundle kept at
 `/tmp/claude-1000/s/077333664821/scratchpad/precedent-pre-rewrite.bundle`
 (scratch — not durable, will be cleared on reboot).
+
+**D14 ✅ VERIFIED** — **Deployed to PRODUCTION** 2026-12-18 as version **2.0.0**
+(authorized by the user). `forge lint` clean, Runs on Atlassian eligible. The CLI
+printed the exact distribution page:
+`https://developer.atlassian.com/console/myapps/f8e3bff4-b8a3-4928-a461-eeee9a2e9309/manage/distribution`
+— confirming D2/D3: the sharing switch and the installation link are
+console-only, there is no CLI equivalent.
+
+**D15 ✅ VERIFIED** — Production is deployed but **not installed anywhere**.
+`forge install list` shows only the development installation on
+`one-atlas-lgrz.atlassian.net`. Production carries the same source as
+development 2.12.0, so the demo behaves identically.
+**Caution for the video:** installing production onto the same site would put a
+second Precedent panel on every issue. Record against the existing development
+install, or uninstall development first — do not run both on one site.

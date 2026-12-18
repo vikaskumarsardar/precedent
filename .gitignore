@@ -19,5 +19,7 @@ video/raw/
 video/out/
 # per-frame PNGs from render.mjs, thousands per scene
 video/frames/
+# the assembler's intermediate segments
+video/.cut/
 video/*.wav
 video/*.mp4

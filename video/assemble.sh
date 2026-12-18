@@ -60,7 +60,7 @@ SEGMENTS=(
   "s06 | out/s06.mp4           | 15.09 | 0    |"
   "s07 | out/s07.mp4           |  4.67 | 0    |"
   "s08 | raw/rovo-without.mp4  | 10.29 | ${IN_WITHOUT:-79.0} | $ROVO"
-  "s09 | raw/rovo-with.mp4     |  6.76 | ${IN_WITH:-39.3} | $ROVO"
+  "s09 | raw/rovo-with.mp4     |  6.76 | ${IN_WITH:-2.3}  | $ROVO"
   "s9b | out/s9b.mp4           | 11.31 | 0    |"
   "s10 | out/s10.mp4           |  4.42 | 0    |"
 )

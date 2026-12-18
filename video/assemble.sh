@@ -31,6 +31,9 @@ FULL="crop=1846:1012:72:68"
 # a judge watching in a small window. The whole argument is in that text, so
 # it has to be legible.
 PANEL="crop=512:496:1378:292"
+# ENGS-1 is a Jira Service Management issue, whose right-hand column starts
+# higher up the page than a software issue's, so its panel needs its own box.
+PANEL_JSM="crop=512:440:1378:230"
 
 # ---- the cut -----------------------------------------------------------
 # Durations are the measured narration line plus its gap, from build-voice.py.
@@ -46,7 +49,7 @@ SEGMENTS=(
   # push in so the badges can be read.
   "s04a| raw/panel-mobl8.mp4     |  3.40 | 7.0  | $FULL"
   "s04b| raw/panel-mobl8.mp4     |  6.14 | 17.0 | $PANEL"
-  "s05 | raw/panel-engs1.mp4   |  6.62 | ${IN_ENGS1:-0}   | $PANEL"
+  "s05 | raw/panel-engs1.mp4   |  6.62 | ${IN_ENGS1:-18.0} | $PANEL_JSM"
   "s06 | out/s06.mp4           | 15.09 | 0    |"
   "s07 | out/s07.mp4           |  4.67 | 0    |"
   "s08 | raw/rovo-without.mp4  | 10.29 | ${IN_WITHOUT:-0} | $FULL"

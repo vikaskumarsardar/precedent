@@ -30,17 +30,25 @@ FULL="crop=1846:1012:72:68"
 # are about eleven pixels tall, which survives neither YouTube's encoder nor
 # a judge watching in a small window. The whole argument is in that text, so
 # it has to be legible.
-PANEL="crop=512:496:1378:292"
+#
+# Every one of these boxes starts high enough to include the panel or agent
+# HEADER. A tight crop on the answer alone reads beautifully and proves
+# nothing: the viewer cannot tell whether they are looking at Rovo or at
+# Precedent, which is the only thing shots 8 and 9 exist to show. The header
+# is the evidence, not decoration.
+PANEL="crop=516:552:1376:224"
 # ENGS-1 is a Jira Service Management issue, whose right-hand column starts
 # higher up the page than a software issue's, so its panel needs its own box.
 PANEL_JSM="crop=512:440:1378:230"
 # The Rovo chat panel, wide state. Shots 8 and 9 use the SAME box: they are
 # an A/B, and if the framing differs the picture is doing work the evidence
-# is not. This box holds the three issues Rovo
+# is not. The box includes the agent name in the header - "Rovo" on one side,
+# "Precedent" on the other - because that single word is the entire
+# difference being claimed. This box holds the three issues Rovo
 # surfaced, its own "I could not verify an earlier same-defect precedent",
 # and the JQL it ran - which is the whole point of the A/B, since that query
 # searches the words "password" and "security" and MOBL-36 contains neither.
-ROVO="crop=756:504:1156:296"
+ROVO="crop=760:624:1152:176"
 
 # ---- the cut -----------------------------------------------------------
 # Durations are the measured narration line plus its gap, from build-voice.py.

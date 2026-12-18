@@ -51,6 +51,15 @@ Two tools are exposed to Rovo through `rovo:mcp`:
 - `did_fix_hold(issueKey)` — did this issue's fix hold, computed from the
   changelog.
 
+**We tested the claim against Rovo rather than asserting it.** Rovo on its own
+can already analyse an issue you *name*: asked directly whether a specific fix
+held, it answers correctly, with timestamps. The gap is not computation, it is
+**discovery**. Asked which earlier issues are precedent for MOBL-8, Rovo alone
+searches the words "password" and "security", finds two, and misses MOBL-36 —
+the one whose fix actually failed — because that issue's summary contains
+neither word. Given Precedent's tools, the same model on the same question
+finds it. Both runs are in the demo video, unedited.
+
 ## How we built it
 
 A Forge app: one `jira:issuePanel` (UI Kit), one `rovo:mcp` server, two
@@ -91,12 +100,24 @@ four `is deployed by` links eat a single shared candidate budget and crowd out
 MOBL-36 — the one precedent whose fix actually *failed*, i.e. the only one worth
 surfacing. Fixed with reserved per-source budgets.
 
+**Two honesty bugs in our own output, found late.** The panel's verdict line
+read "2 measured precedents" while both rows beneath it read `link: inferred` —
+the count was adding promoted rows to measured ones, so the headline made a
+claim the rows contradicted. The headline is the part a reader believes without
+checking, so it now says `N earlier fixes provably failed — no measured link`
+when that is what happened. Separately, Rovo rendered every issue in its answer
+as a dead "Can't find link" chip: our tools returned issue keys with no URLs, so
+the agent invented a hostname that does not resolve. An agent inventing a fact
+is the exact failure this app exists to stop, one layer up. Fixed by deriving
+the site from the `self` field Jira returns on every issue — no extra request,
+no extra scope.
+
 **The Marketplace bonus is a trap too.** Atlassian's docs state that apps
 submitted for Marketplace listing "can't be shared via installation link." The
 bonus prize and the mandatory installation link are mutually exclusive. We chose
 the link.
 
-## Accomplishments we're proud of
+## Accomplishments that we're proud of
 
 A fact ledger (`FACTS.md`) with three states — verified, unverified, and
 **false**. False entries are kept rather than deleted, so a dead assumption

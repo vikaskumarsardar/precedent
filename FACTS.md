@@ -288,3 +288,11 @@ marking the *development* installation. A judge installing production will not
 see it, but it **will appear in any recording made against the current dev
 install**. To film without it: uninstall development, then install production
 on the same site. Do not run both — two Precedent panels would appear.
+
+**V8 ✅ VERIFIED — site swapped to the production install, 2026-12-18.**
+Installed production first (installation `88639bf0-1fed-4745-b4bd-64aa222a0648`,
+scope `read:jira-work`), then uninstalled development, so the site was never
+left without the app. `forge install list` now shows **production only** — one
+installation, Up-to-date, no second Precedent panel.
+The site now runs exactly the build a judge receives from the installation
+link, and the `DEV` badge is gone, so recordings are clean.
